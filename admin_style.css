@@ -1,0 +1,110 @@
+:root {
+  color-scheme: light;
+  --ink: #1b211a;
+  --muted: #73796e;
+  --paper: #f7f8f3;
+  --line: #e4e7df;
+  --lime: #d3f36b;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--font-body); }
+button, input, select, textarea { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+.admin-header { min-height: 76px; padding: 0 max(6%, calc((100% - 1200px) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); background: #fff; }
+.brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font: 700 22px var(--font-display); letter-spacing: -1px; white-space: nowrap; }
+.brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 9px; background: var(--lime); font-size: 17px; }
+.brand-dot { color: #90b23d; }
+.admin-header nav { display: flex; align-items: center; gap: 20px; }
+.admin-header nav a, .admin-header nav button { padding: 8px 0; border: 0; color: #51564e; background: transparent; font-size: 13px; text-decoration: none; cursor: pointer; }
+.admin-main { width: min(1120px, 90%); margin: 0 auto; padding: 46px 0 80px; }
+.page-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+.eyebrow { margin: 0 0 9px; color: #737a6e; font-size: 10px; font-weight: 700; letter-spacing: 1.4px; }
+h1, h2, p { margin-top: 0; }
+h1 { margin-bottom: 8px; font: 700 clamp(32px, 5vw, 48px)/1.1 var(--font-display); letter-spacing: -2px; }
+.page-heading > div > p:last-child { margin-bottom: 0; color: var(--muted); font-size: 14px; }
+.security-label { padding: 9px 13px; border: 1px solid #dfe8c7; border-radius: 99px; color: #56720e; background: #f1f8dc; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.admin-status { min-height: 24px; margin: 22px 0 0; color: #5f665a; font-size: 13px; }
+.admin-status.is-error, .slot-status.is-error { color: #a93535; }
+.admin-status.is-success, .slot-status.is-success { color: #36733c; }
+.admin-status.is-warning { color: #8a6413; }
+.access-card, .editor-section { margin-top: 22px; padding: 25px; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.access-card h2, .section-title h2 { margin: 0; font: 700 25px var(--font-display); letter-spacing: -.8px; }
+.access-card p { margin: 12px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.uid-row { margin-top: 22px; padding: 17px; border-radius: 10px; background: #f7f8f3; }
+.uid-row label { display: block; margin-bottom: 7px; color: var(--ink); font-size: 12px; font-weight: 700; }
+.uid-copy { display: flex; align-items: center; gap: 10px; }
+.uid-copy code, .uid-row p code { color: #3e4930; font-size: 12px; overflow-wrap: anywhere; }
+.uid-copy button, .sign-in-action { padding: 9px 12px; border: 0; border-radius: 7px; color: var(--ink); background: var(--lime); font-size: 12px; font-weight: 700; cursor: pointer; }
+.sign-in-action { display: inline-block; margin-top: 18px; text-decoration: none; }
+.admin-form { margin-top: 20px; }
+.form-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 19px 22px; border-radius: 13px; background: var(--ink); }
+.form-actions p { margin: 0; color: #e3e7dd; font-size: 12px; line-height: 1.5; }
+.form-actions-top { margin-bottom: 20px; }
+.primary-button, .secondary-button, .remove-button { min-height: 40px; padding: 10px 15px; border: 0; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.primary-button { color: var(--ink); background: var(--lime); }
+.primary-button:disabled { cursor: wait; opacity: .65; }
+.secondary-button { border: 1px solid var(--line); color: var(--ink); background: #fff; white-space: nowrap; }
+.remove-button { min-height: 34px; padding: 7px 10px; color: #9c3d3d; background: #fff1ef; }
+.section-title { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.section-title .eyebrow { margin-bottom: 5px; }
+.section-help { margin: -7px 0 17px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.home-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.home-fields label, .record-field, .availability-fields label { min-width: 0; display: flex; flex-direction: column; gap: 7px; color: #5d6458; font-size: 11px; font-weight: 700; }
+.wide-field { grid-column: 1 / -1; }
+.home-fields input, .home-fields textarea, .record-field input, .record-field select, .times-label + textarea, .availability-fields input, .availability-fields select { width: 100%; min-height: 42px; padding: 10px 11px; border: 1px solid #dfe3d9; border-radius: 7px; outline: none; color: var(--ink); background: #fff; font-size: 13px; }
+.home-fields textarea, .times-label + textarea { resize: vertical; }
+.home-fields input:focus, .home-fields textarea:focus, .record-field input:focus, .record-field select:focus, .times-label + textarea:focus, .availability-fields input:focus, .availability-fields select:focus { border-color: #9abc45; box-shadow: 0 0 0 3px #d3f36b38; }
+.home-fields input[type="color"] { padding: 5px; }
+.record-list { display: grid; gap: 13px; }
+.record-card { padding: 16px; border: 1px solid var(--line); border-radius: 11px; background: #fcfcfa; }
+.record-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.record-card-head strong { overflow-wrap: anywhere; font: 600 14px var(--font-display); }
+.record-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.record-field.is-check { flex-direction: row; align-items: center; align-self: end; min-height: 42px; }
+.record-field.is-check input { width: 18px; min-height: 18px; accent-color: #86a92b; }
+.times-label { display: block; margin-bottom: 8px; color: #5d6458; font-size: 11px; font-weight: 700; }
+.times-label + textarea { max-width: 500px; line-height: 1.7; }
+.availability-editor { margin-top: 24px; }
+.availability-fields { display: grid; grid-template-columns: 1.4fr 1fr 1fr .8fr auto auto; align-items: end; gap: 10px; }
+.booking-request-list { display:grid; gap:12px; }
+.booking-request-card { padding:16px; border:1px solid var(--line); border-radius:11px; background:#fcfcfa; }
+.booking-request-card h3 { margin:0 0 8px; font:600 16px var(--font-display); }
+.booking-request-card p { margin:5px 0; color:var(--muted); font-size:12px; line-height:1.5; }
+.booking-request-card .booking-request-uid { overflow-wrap:anywhere; font-size:10px; }
+.booking-request-card .booking-request-state { color:#8a6413; font-weight:700; }
+.booking-request-actions { margin-top:12px; display:flex; gap:8px; }
+.booking-request-actions button { min-width:90px; }
+.slot-status { min-height: 18px; margin: 14px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.toast { position: fixed; right: 20px; bottom: 20px; z-index: 20; max-width: min(440px, calc(100vw - 40px)); padding: 13px 17px; border-radius: 9px; color: #fff; background: var(--ink); font-size: 13px; line-height: 1.4; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s, transform .2s; }
+.toast.is-visible { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 760px) {
+  .admin-header { min-height: 66px; padding: 0 5%; }
+  .admin-header nav { gap: 13px; }
+  .admin-header nav a, .admin-header nav button { font-size: 11px; }
+  .brand { gap: 6px; font-size: 18px; }
+  .brand-mark { width: 28px; height: 28px; }
+  .admin-main { width: 92%; padding-top: 32px; }
+  .page-heading { align-items: start; flex-direction: column; }
+  .security-label { font-size: 10px; }
+  .editor-section, .access-card { padding: 18px; }
+  .record-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .availability-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .availability-fields button { width: 100%; }
+}
+
+@media (max-width: 460px) {
+  .admin-header nav { gap: 9px; }
+  .admin-header nav a, .admin-header nav button { font-size: 10px; }
+  .brand { font-size: 16px; }
+  .home-fields, .record-fields, .availability-fields { grid-template-columns: 1fr; }
+  .wide-field { grid-column: auto; }
+  .form-actions { align-items: stretch; flex-direction: column; }
+  .form-actions .primary-button { width: 100%; }
+  .section-title h2 { font-size: 22px; }
+  .uid-copy { align-items: stretch; flex-direction: column; }
+}

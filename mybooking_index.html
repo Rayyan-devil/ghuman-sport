@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="View your Ghuman Sport booking requests and their approval status." />
+    <meta name="theme-color" content="#d3f36b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Ghuman Sport" />
+    <title>My booking requests — Ghuman Sport</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="city_style.css" />
+    <link rel="stylesheet" href="mybooking_style.css" />
+    <link rel="stylesheet" href="site_theme.css" />
+    <link rel="stylesheet" href="pwa.css" />
+    <script type="module" src="pwa.js"></script>
+    <script type="module" src="site_theme.js"></script>
+    <script type="module" src="mybooking_script.js"></script>
+  </head>
+  <body>
+    <header class="dashboard-header">
+      <a class="brand" href="index.html"><span class="brand-mark">G</span> Ghuman Sport<span class="brand-dot">.</span></a>
+      <nav class="dashboard-nav" aria-label="Account navigation">
+        <a href="city_index.html#overview">Overview</a>
+        <a class="is-current" href="mybooking_index.html" aria-current="page">My bookings</a>
+        <a href="index.html#courts">Explore courts</a>
+      </nav>
+      <div class="account-menu">
+        <button class="install-app-button" data-pwa-install type="button">Install</button>
+        <button class="profile-button" id="profile-button" type="button" aria-expanded="false">
+          <span class="profile-avatar" id="profile-avatar">P</span>
+          <span id="profile-short-name">My account</span>
+          <span aria-hidden="true">⌄</span>
+        </button>
+        <button class="logout-button" id="logout-button" type="button">Sign out</button>
+      </div>
+    </header>
+    <main class="dashboard-main">
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow"><span class="live-dot"></span> <span data-site-copy="bookings.eyebrow">YOUR COURTLY SPACE</span></p>
+          <h1><span>My booking requests</span><span class="brand-dot">.</span></h1>
+          <p class="welcome-copy">Requests are not reservations until an admin approves them.</p>
+        </div>
+        <a class="button button-dark" href="index.html#courts">Find a court <span>↗</span></a>
+      </section>
+      <section class="booking-section" aria-labelledby="bookings-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow" data-site-copy="bookings.sectionEyebrow">ON YOUR CALENDAR</p>
+            <h2 id="bookings-heading"><span>Your requests</span><span class="brand-dot">.</span></h2>
+          </div>
+          <p class="booking-count"><strong id="booking-count">0</strong> requests</p>
+        </div>
+        <div class="booking-filters" role="group" aria-label="Filter bookings">
+          <button class="booking-filter is-active" data-filter="all" type="button" aria-pressed="true" data-site-copy="bookings.filterAll">All</button>
+          <button class="booking-filter" data-filter="upcoming" type="button" aria-pressed="false" data-site-copy="bookings.filterUpcoming">Upcoming</button>
+          <button class="booking-filter" data-filter="played" type="button" aria-pressed="false" data-site-copy="bookings.filterPlayed">Played</button>
+        </div>
+        <p class="booking-load-status" id="booking-load-status" role="status">Loading your bookings…</p>
+        <div class="booking-list" id="booking-list" hidden></div>
+        <p class="booking-no-results" id="booking-no-results" hidden data-site-copy="bookings.noResultsCopy">No bookings match this filter.</p>
+        <div class="empty-bookings" id="empty-bookings" hidden>
+          <div class="empty-icon">⌁</div>
+          <h3>No requests yet</h3>
+          <p>Choose a court and send a request to get started.</p>
+          <a class="button button-dark" href="index.html#courts">Find your first court <span>→</span></a>
+        </div>
+      </section>
+      <section class="dashboard-footer">
+        <p>MEMBER <span id="member-name">PLAYER</span></p>
+        <p>Good games bring us together. <span>✳</span></p>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

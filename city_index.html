@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Your Ghuman Sport profile, balance, and bookings." />
+    <meta name="theme-color" content="#d3f36b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Ghuman Sport" />
+    <title>Your dashboard — Ghuman Sport</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="city_style.css" />
+    <link rel="stylesheet" href="site_theme.css" />
+    <link rel="stylesheet" href="pwa.css" />
+    <script type="module" src="pwa.js"></script>
+    <script type="module" src="site_theme.js"></script>
+    <script type="module" src="city_script.js"></script>
+  </head>
+  <body>
+    <header class="dashboard-header">
+      <a class="brand" href="index.html"><span class="brand-mark">G</span> Ghuman Sport<span class="brand-dot">.</span></a>
+      <nav class="dashboard-nav"><a class="is-current" href="#overview">Overview</a><a href="mybooking_index.html">My bookings</a><a href="index.html#courts">Explore courts</a><a id="admin-link" href="admin_index.html" hidden>Manage site</a></nav>
+      <div class="account-menu"><button class="install-app-button" data-pwa-install type="button">Install</button><button class="profile-button" id="profile-button" type="button" aria-expanded="false"><span class="profile-avatar" id="profile-avatar">C</span><span id="profile-short-name">My account</span><span aria-hidden="true">⌄</span></button><button class="logout-button" id="logout-button" type="button">Sign out</button></div>
+    </header>
+    <main class="dashboard-main" id="overview">
+      <section class="welcome-row">
+        <div><p class="eyebrow"><span class="live-dot"></span> <span data-site-copy="dashboard.eyebrow">YOUR COURTLY SPACE</span></p><h1>Hey, <span id="profile-name">player</span><span class="brand-dot">.</span></h1><p class="welcome-copy" data-site-copy="dashboard.welcomeCopy">Your games, your plans, all in one place.</p></div>
+        <a class="button button-dark" href="index.html#courts">Find a court <span>↗</span></a>
+      </section>
+      <section class="stats-grid" aria-label="Your account summary">
+        <article class="stat-card wallet-card"><div class="stat-top"><span class="stat-label">YOUR PROFILE BALANCE</span><span class="wallet-icon">◈</span></div><p class="wallet-amount" id="wallet-balance">Rs 0</p><p class="stat-caption">Profile value only · not charged for requests</p></article>
+        <article class="stat-card"><span class="stat-label">APPROVED UPCOMING</span><p class="stat-number" id="upcoming-count">0</p><p class="stat-caption">Reservations approved by the admin</p><span class="stat-decoration">↗</span></article>
+        <article class="stat-card"><span class="stat-label">BOOKING REQUESTS</span><p class="stat-number" id="total-count">0</p><p class="stat-caption">Requests, including those awaiting review</p><span class="stat-decoration">✳</span></article>
+      </section>
+      <section class="booking-section" id="my-bookings">
+        <div class="section-heading"><div><p class="eyebrow">BOOKING REQUESTS</p><h2><span>Your requests</span><span class="brand-dot">.</span></h2></div><a class="text-link" href="mybooking_index.html">View all requests ↗</a></div>
+        <div class="booking-list" id="booking-list"></div>
+        <div class="empty-bookings" id="empty-bookings"><div class="empty-icon">⌁</div><h3>No requests yet</h3><p>Choose a court and send a request to get started.</p><a class="button button-dark" href="index.html#courts">Find a court <span>→</span></a></div>
+      </section>
+      <section class="dashboard-footer"><p>MEMBER SINCE <span id="member-since">TODAY</span></p><p>Good games bring us together. <span>✳</span></p></section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

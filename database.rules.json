@@ -1,0 +1,119 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "siteConfig": {
+      "public": {
+        ".read": true,
+        ".write": "auth != null && root.child('siteConfig/adminUids').child(auth.uid).val() === true"
+      },
+      "adminUids": {
+        "$uid": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": false
+        }
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.child('profile/displayName').isString() && newData.child('profile/displayName').val().length >= 2 && newData.child('profile/displayName').val().length <= 80 && newData.child('profile/email').val() === auth.token.email && newData.child('profile/balance').val() === 10000 && newData.child('profile/createdAt').isNumber() && !newData.child('bookings').exists()",
+        ".validate": "newData.hasChildren(['profile'])",
+        "$other": {
+          ".validate": false
+        },
+        "profile": {
+          ".validate": "newData.hasChildren(['displayName', 'email', 'balance', 'createdAt'])",
+          "$other": {
+            ".validate": false
+          },
+          "displayName": {
+            ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 80 && (!data.exists() || newData.val() === data.val())"
+          },
+          "email": {
+            ".validate": "newData.isString() && newData.val() === auth.token.email && (!data.exists() || newData.val() === data.val())"
+          },
+          "balance": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000 && (!data.exists() || newData.val() === data.val())"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber() && (!data.exists() || newData.val() === data.val())"
+          },
+          "lastBookingId": {
+            ".validate": "newData.isString() && newData.val().length <= 128"
+          }
+        }
+      }
+    },
+    "bookingRequests": {
+      ".read": "auth != null && root.child('siteConfig/adminUids').child(auth.uid).val() === true",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('siteConfig/adminUids').child(auth.uid).val() === true)",
+        "$bookingId": {
+          ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.child('status').val() === 'requested'",
+          ".validate": "newData.hasChildren(['courtId', 'court', 'cityId', 'city', 'sportId', 'sport', 'date', 'time', 'timeIndex', 'price', 'playerName', 'status', 'requestedAt']) && newData.child('playerName').val() === root.child('users').child($uid).child('profile/displayName').val() && newData.child('court').val() === root.child('siteConfig/public/courts').child(newData.child('courtId').val()).child('name').val() && newData.child('cityId').val() === root.child('siteConfig/public/courts').child(newData.child('courtId').val()).child('cityId').val() && newData.child('city').val() === root.child('siteConfig/public/cities').child(newData.child('cityId').val()).child('name').val() && newData.child('sportId').val() === root.child('siteConfig/public/courts').child(newData.child('courtId').val()).child('sportId').val() && newData.child('sport').val() === root.child('siteConfig/public/sports').child(newData.child('sportId').val()).child('name').val() && newData.child('price').val() === root.child('siteConfig/public/courts').child(newData.child('courtId').val()).child('pricePerHour').val() && root.child('siteConfig/public/courts').child(newData.child('courtId').val()).child('active').val() === true && root.child('siteConfig/public/cities').child(newData.child('cityId').val()).child('active').val() === true && root.child('siteConfig/public/sports').child(newData.child('sportId').val()).child('active').val() === true && root.child('siteConfig/public/bookingTimes').child(newData.child('timeIndex').val()).val() === newData.child('time').val()",
+          "$other": {
+            ".validate": false
+          },
+          "courtId": {
+            ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9][a-z0-9-]{0,39}$/)"
+          },
+          "court": {
+            ".validate": "newData.isString() && newData.val().length <= 100"
+          },
+          "cityId": {
+            ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9][a-z0-9-]{0,39}$/)"
+          },
+          "city": {
+            ".validate": "newData.isString() && newData.val().length <= 80"
+          },
+          "sportId": {
+            ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9][a-z0-9-]{0,39}$/)"
+          },
+          "sport": {
+            ".validate": "newData.isString() && newData.val().length <= 80"
+          },
+          "date": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)"
+          },
+          "time": {
+            ".validate": "newData.isString() && newData.val().length <= 12"
+          },
+          "timeIndex": {
+            ".validate": "newData.isString() && newData.val().matches(/^(0|[1-9]|1[0-2])$/)"
+          },
+          "price": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 10000000"
+          },
+          "playerName": {
+            ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 80"
+          },
+          "status": {
+            ".validate": "newData.val() === 'requested'"
+          },
+          "requestedAt": {
+            ".validate": "newData.isNumber()"
+          }
+        }
+      }
+    },
+    "bookingDecisions": {
+      ".read": "auth != null && root.child('siteConfig/adminUids').child(auth.uid).val() === true",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('siteConfig/adminUids').child(auth.uid).val() === true)",
+        "$bookingId": {
+          ".write": "auth != null && root.child('siteConfig/adminUids').child(auth.uid).val() === true && root.child('bookingRequests').child($uid).child($bookingId).exists() && !data.exists() && (newData.val() === 'approved' || newData.val() === 'rejected')",
+          ".validate": "newData.isString() && (newData.val() === 'approved' || newData.val() === 'rejected')"
+        }
+      }
+    },
+    "availability": {
+      ".read": "auth != null && root.child('siteConfig/adminUids').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('siteConfig/adminUids').child(auth.uid).val() === true"
+    },
+    "availabilitySummary": {
+      ".read": true,
+      ".write": "auth != null && root.child('siteConfig/adminUids').child(auth.uid).val() === true"
+    }
+  }
+}

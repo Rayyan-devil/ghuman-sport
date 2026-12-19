@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Send a booking request to Ghuman Sport." />
+    <meta name="theme-color" content="#d3f36b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Ghuman Sport" />
+    <title>Request a booking — Ghuman Sport</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="city_style.css" />
+    <link rel="stylesheet" href="booknow_style.css" />
+    <link rel="stylesheet" href="site_theme.css" />
+    <link rel="stylesheet" href="pwa.css" />
+    <script type="module" src="pwa.js"></script>
+    <script type="module" src="site_theme.js"></script>
+    <script type="module" src="booknow_script.js"></script>
+  </head>
+  <body>
+    <header class="dashboard-header">
+      <a class="brand" href="index.html"><span class="brand-mark">G</span> Ghuman Sport<span class="brand-dot">.</span></a>
+      <nav class="dashboard-nav" aria-label="Account navigation">
+        <a href="city_index.html#overview">Overview</a>
+        <a href="mybooking_index.html">My bookings</a>
+        <a class="is-current" href="index.html#courts" aria-current="page">Explore courts</a>
+      </nav>
+      <div class="account-menu">
+        <button class="install-app-button" data-pwa-install type="button">Install</button>
+        <a class="logout-button" id="signin-link" href="signin_index.html">Sign in</a>
+        <button class="logout-button" id="logout-button" type="button" hidden>Sign out</button>
+      </div>
+    </header>
+    <main class="dashboard-main">
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow"><span class="live-dot"></span> <span data-site-copy="bookingReview.eyebrow">LOCK IN YOUR GAME</span></p>
+          <h1><span>Request a booking</span><span class="brand-dot">.</span></h1>
+          <p class="welcome-copy">Send your preferred court time for admin review.</p>
+        </div>
+        <a class="button button-dark" href="index.html#courts">Change court <span>↗</span></a>
+      </section>
+      <p class="booking-page-error" id="booking-page-error" role="alert" hidden></p>
+      <section class="checkout-layout" aria-label="Booking request details">
+        <div class="booking-review-card">
+          <p class="eyebrow" data-site-copy="bookingReview.courtLabel">YOUR COURT</p>
+          <h2 id="court-name">Loading court…</h2>
+          <p class="court-category" id="court-category"></p>
+          <form id="booking-form" novalidate>
+            <label class="booking-label" for="booking-date" data-site-copy="bookingReview.dateLabel">Booking date</label>
+            <input id="booking-date" name="date" type="date" required />
+            <label class="booking-label" for="booking-time" data-site-copy="bookingReview.timeLabel">Start time</label>
+            <select id="booking-time" name="time" required>
+              <option value="" selected disabled>Choose a time</option>
+            </select>
+            <p class="booking-form-error" id="selection-error" role="alert" hidden></p>
+            <p class="availability-status" id="availability-status" role="status" aria-live="polite" hidden></p>
+            <p class="availability-status" id="capacity-status" role="status" aria-live="polite" hidden></p>
+            <button class="availability-retry" id="availability-retry" type="button" hidden>Check again</button>
+          </form>
+        </div>
+        <aside class="booking-summary" aria-labelledby="summary-heading">
+          <p class="eyebrow" data-site-copy="bookingReview.summaryEyebrow">BOOKING SUMMARY</p>
+          <h2 id="summary-heading"><span>Request details</span><span class="brand-dot">.</span></h2>
+          <div class="summary-row">
+            <span data-site-copy="bookingReview.priceLabel">Court · 1 hour</span>
+            <strong id="booking-price">Rs 0</strong>
+          </div>
+          <div class="summary-row">
+            <span>Payment</span>
+            <strong>No payment collected</strong>
+          </div>
+          <div class="summary-row">
+            <span data-site-copy="bookingReview.whenLabel">When</span>
+            <strong id="booking-datetime">Choose a date and time</strong>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Request status</span>
+            <strong>Requires admin approval</strong>
+          </div>
+          <button class="button button-dark confirm-booking" id="confirm-booking" type="submit" form="booking-form" disabled>
+            Checking availability… <span aria-hidden="true">→</span>
+          </button>
+          <p class="demo-note">This sends a request only. It does not reserve a spot or charge your balance; wait for admin approval.</p>
+        </aside>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

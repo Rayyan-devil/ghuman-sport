@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Manage the Ghuman Sport court-booking website." />
+    <meta name="theme-color" content="#d3f36b" />
+    <title>Website management — Ghuman Sport</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="admin_style.css" />
+    <link rel="stylesheet" href="site_theme.css" />
+    <link rel="stylesheet" href="pwa.css" />
+    <script type="module" src="pwa.js"></script>
+    <script type="module" src="admin_script.js"></script>
+  </head>
+  <body>
+    <header class="admin-header">
+      <a class="brand" href="index.html"><span class="brand-mark">G</span><span class="brand-name" id="brand-name">Ghuman Sport</span><span class="brand-dot">.</span></a>
+      <nav aria-label="Account navigation">
+        <a href="index.html">View website</a>
+        <a href="signin_index.html" id="signin-link">Sign in</a>
+        <button id="signout-button" type="button" hidden>Sign out</button>
+      </nav>
+    </header>
+
+    <main class="admin-main">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">SITE OPERATIONS</p>
+          <h1>Website management<span class="brand-dot">.</span></h1>
+          <p>Manage the public catalog, court pricing, booking hours, and homepage content.</p>
+        </div>
+        <span class="security-label">Realtime Database–protected admin access</span>
+      </div>
+      <p class="admin-status" id="admin-status" role="status" aria-live="polite">Checking your account…</p>
+
+      <section class="access-card" id="access-card" hidden>
+        <h2>Administrator access</h2>
+        <p id="access-message">Sign in with the account authorized to manage this website.</p>
+        <div class="uid-row" id="uid-row" hidden>
+          <label for="account-uid">Your Firebase account UID</label>
+          <div class="uid-copy"><code id="account-uid"></code><button id="copy-uid" type="button">Copy UID</button></div>
+          <p>To authorize an administrator, add this UID in Firebase Realtime Database at <code>siteConfig/adminUids/YOUR_UID</code> with the boolean value <code>true</code>. This permission cannot be granted from this page.</p>
+        </div>
+        <a class="sign-in-action" id="access-signin" href="signin_index.html">Sign in</a>
+      </section>
+
+      <form class="admin-form" id="admin-form" hidden>
+        <div class="form-actions form-actions-top">
+          <p>Changes are published to the public site when saved.</p>
+          <button class="primary-button" type="submit">Save website settings</button>
+        </div>
+
+        <section class="editor-section">
+          <div class="section-title"><div><p class="eyebrow">PUBLIC CONTENT</p><h2>Homepage</h2></div></div>
+          <div class="home-fields">
+            <label>Brand name<input data-home-field="brandName" maxlength="100" required /></label>
+            <label>Theme color<select data-home-field="themeColor" required><option value="lime">Ghuman lime</option><option value="ocean">Ocean</option><option value="sky">Sky</option><option value="coral">Coral</option><option value="violet">Violet</option></select></label>
+            <label>Hero eyebrow<input data-home-field="heroEyebrow" maxlength="100" required /></label>
+            <label>Hero first line<input data-home-field="heroLineOne" maxlength="100" required /></label>
+            <label>Hero closing phrase<input data-home-field="heroLineTwo" maxlength="100" required /></label>
+            <label class="wide-field">Hero description<textarea data-home-field="heroCopy" maxlength="500" rows="3" required></textarea></label>
+            <label class="wide-field">Hero image URL (images.unsplash.com)<input data-home-field="heroImageUrl" type="url" required /></label>
+            <label>Photo badge text<input data-home-field="heroBadgeText" maxlength="100" required /></label>
+            <label>Photo caption<input data-home-field="photoCaption" maxlength="100" required /></label>
+            <label>Courts section eyebrow<input data-home-field="courtsEyebrow" maxlength="100" required /></label>
+            <label>Courts heading<input data-home-field="courtsHeading" maxlength="100" required /></label>
+            <label class="wide-field">Courts description<textarea data-home-field="courtsCopy" maxlength="500" rows="2" required></textarea></label>
+            <label>How-it-works eyebrow<input data-home-field="howEyebrow" maxlength="100" required /></label>
+            <label>How-it-works heading<input data-home-field="howHeading" maxlength="100" required /></label>
+            <label class="wide-field">How-it-works description<textarea data-home-field="howCopy" maxlength="500" rows="2" required></textarea></label>
+            <label>Step 1 heading<input data-home-field="howStepOneTitle" maxlength="100" required /></label>
+            <label>Step 1 description<input data-home-field="howStepOneCopy" maxlength="200" required /></label>
+            <label>Step 2 heading<input data-home-field="howStepTwoTitle" maxlength="100" required /></label>
+            <label>Step 2 description<input data-home-field="howStepTwoCopy" maxlength="200" required /></label>
+            <label>Step 3 heading<input data-home-field="howStepThreeTitle" maxlength="100" required /></label>
+            <label>Step 3 description<input data-home-field="howStepThreeCopy" maxlength="200" required /></label>
+            <label class="wide-field">Footer message<input data-home-field="footerMessage" maxlength="150" required /></label>
+          </div>
+        </section>
+
+        <section class="editor-section">
+          <div class="section-title"><div><p class="eyebrow">PUBLIC CONTENT</p><h2>Other pages</h2></div></div>
+          <p class="section-help">Edit visible copy across sign-in, sign-up, dashboard, bookings, and booking review pages.</p>
+          <div class="home-fields" id="page-copy-fields"></div>
+        </section>
+
+        <section class="editor-section">
+          <div class="section-title">
+            <div><p class="eyebrow">LOCATIONS</p><h2>Cities</h2></div>
+            <button class="secondary-button" id="add-city" type="button">Add city</button>
+          </div>
+          <div class="record-list" id="city-list"></div>
+        </section>
+
+        <section class="editor-section">
+          <div class="section-title">
+            <div><p class="eyebrow">SPORTS & CATEGORIES</p><h2>Sports</h2></div>
+            <button class="secondary-button" id="add-sport" type="button">Add sport</button>
+          </div>
+          <div class="record-list" id="sport-list"></div>
+        </section>
+
+        <section class="editor-section">
+          <div class="section-title">
+            <div><p class="eyebrow">BOOKABLE LOCATIONS</p><h2>Courts and pricing</h2></div>
+            <button class="secondary-button" id="add-court" type="button">Add court</button>
+          </div>
+          <p class="section-help">Booking requests do not reserve a spot. An approval reserves one spot, up to this court's capacity.</p>
+          <div class="record-list" id="court-list"></div>
+        </section>
+
+        <section class="editor-section">
+          <div class="section-title"><div><p class="eyebrow">BOOKING SCHEDULE</p><h2>Start times</h2></div></div>
+          <label class="times-label" for="booking-times">One start time per line. Times must be from 5:00 PM through 5:00 AM.</label>
+          <textarea id="booking-times" rows="8" spellcheck="false"></textarea>
+        </section>
+
+        <div class="form-actions">
+          <p>Public pages update automatically after the catalog is saved.</p>
+          <button class="primary-button" type="submit">Save website settings</button>
+        </div>
+      </form>
+
+      <section class="editor-section booking-request-section" id="booking-request-section" hidden>
+        <div class="section-title"><div><p class="eyebrow">CUSTOMER REQUESTS</p><h2>Review booking requests</h2></div></div>
+        <p class="section-help">Requests are not reservations. Approving one reserves an available spot; rejecting one does not change capacity. No wallet is charged.</p>
+        <p class="slot-status" id="booking-request-status" role="status" aria-live="polite"></p>
+        <div class="booking-request-list" id="booking-request-list"></div>
+      </section>
+
+      <section class="editor-section availability-editor" id="availability-editor" hidden>
+        <div class="section-title"><div><p class="eyebrow">DATE-SPECIFIC OVERRIDE</p><h2>Set a slot's capacity</h2></div></div>
+        <p class="section-help">This overrides a court's default capacity for one date and start time. You cannot reduce capacity below the number already approved.</p>
+        <div class="availability-fields">
+          <label for="slot-court">Court<select id="slot-court"></select></label>
+          <label for="slot-date">Date<input id="slot-date" type="date" /></label>
+          <label for="slot-time">Start time<select id="slot-time"></select></label>
+          <label for="slot-capacity">Available spots<input id="slot-capacity" type="number" min="0" max="500" step="1" /></label>
+          <button class="secondary-button" id="load-slot" type="button">Load current</button>
+          <button class="primary-button" id="save-slot" type="button">Save capacity</button>
+        </div>
+        <p class="slot-status" id="slot-status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

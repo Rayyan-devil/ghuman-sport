@@ -1,0 +1,83 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validCourtBooking(booking) {
+      return booking.keys().hasAll([
+          'court', 'city', 'sport', 'date', 'time', 'price', 'createdAt'
+        ])
+        && booking.keys().hasOnly([
+          'court', 'city', 'sport', 'date', 'time', 'price', 'createdAt'
+        ])
+        && (
+          (booking.court == 'Arena 5' && booking.city == 'Karachi' && booking.sport == 'Football' && booking.price == 2500)
+          || (booking.court == 'The Hoops Club' && booking.city == 'Lahore' && booking.sport == 'Basketball' && booking.price == 1800)
+          || (booking.court == 'Rally House' && booking.city == 'Islamabad' && booking.sport == 'Padel' && booking.price == 3200)
+          || (booking.court == 'Boundary Social' && booking.city == 'Karachi' && booking.sport == 'Cricket' && booking.price == 2000)
+        )
+        && booking.date is string
+        && booking.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && booking.time in [
+          '5:00 PM', '6:00 PM', '7:00 PM', '8:00 PM', '9:00 PM', '10:00 PM',
+          '11:00 PM', '12:00 AM', '1:00 AM', '2:00 AM', '3:00 AM', '4:00 AM',
+          '5:00 AM'
+        ]
+        && booking.createdAt == request.time;
+    }
+
+    function validWalletBooking(userId) {
+      let bookingId = request.resource.data.lastBookingId;
+      let bookingPath = /databases/$(database)/documents/users/$(userId)/bookings/$(bookingId);
+      let booking = getAfter(bookingPath).data;
+      return bookingId is string
+        && existsAfter(bookingPath)
+        && validCourtBooking(booking)
+        && request.resource.data.balance == resource.data.balance - booking.price
+        && request.resource.data.balance >= 0;
+    }
+
+    match /users/{userId} {
+      allow get: if owns(userId);
+      allow list: if false;
+
+      allow create: if owns(userId)
+        && request.resource.data.keys().hasAll([
+          'displayName', 'email', 'balance', 'lastBookingId', 'createdAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'displayName', 'email', 'balance', 'lastBookingId', 'createdAt'
+        ])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 2
+        && request.resource.data.displayName.size() <= 80
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.balance == 10000
+        && request.resource.data.lastBookingId == null
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if owns(userId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['balance', 'lastBookingId'])
+        && validWalletBooking(userId);
+
+      allow delete: if false;
+
+      match /bookings/{bookingId} {
+        allow read: if owns(userId);
+
+        allow create: if owns(userId)
+          && !exists(/databases/$(database)/documents/users/$(userId)/bookings/$(bookingId))
+          && validCourtBooking(request.resource.data)
+          && get(/databases/$(database)/documents/users/$(userId)).data.balance >= request.resource.data.price
+          && getAfter(/databases/$(database)/documents/users/$(userId)).data.balance
+            == get(/databases/$(database)/documents/users/$(userId)).data.balance - request.resource.data.price
+          && getAfter(/databases/$(database)/documents/users/$(userId)).data.lastBookingId == bookingId;
+
+        allow update, delete: if false;
+      }
+    }
+  }
+}

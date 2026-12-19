@@ -1,0 +1,106 @@
+:root { --ink:#171a16; --muted:#777c74; --lime:#d3f36b; --paper:#f7f8f4; --line:#e8eae4; --font-body:"DM Sans",sans-serif; --font-display:"Space Grotesk",sans-serif; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--ink); background:#fbfcf9; font-family:var(--font-body); -webkit-font-smoothing:antialiased; }
+a { color:inherit; text-decoration:none; }
+button { font:inherit; }
+.dashboard-header { height:74px; padding:0 8%; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #eeefeb; background:#fff; }
+.brand { display:inline-flex; align-items:center; gap:8px; font:700 22px var(--font-display); letter-spacing:-1.3px; white-space:nowrap; }
+.brand-mark { width:27px; height:27px; display:inline-grid; place-items:center; border-radius:9px 9px 9px 2px; background:var(--lime); font:700 17px var(--font-display); }
+.brand-dot { color:#a4ca43; }
+.dashboard-nav { display:flex; gap:31px; height:100%; align-items:center; }
+.dashboard-nav a { height:100%; display:flex; align-items:center; border-bottom:2px solid transparent; color:#777c74; font-size:11px; font-weight:600; }
+.dashboard-nav a:hover,.dashboard-nav a.is-current { border-color:#a4ca43; color:var(--ink); }
+.dashboard-nav a[hidden] { display:none; }
+.account-menu { display:flex; align-items:center; gap:18px; }
+.profile-button { padding:0; display:flex; align-items:center; gap:8px; border:0; background:none; color:var(--ink); font-size:11px; font-weight:700; cursor:pointer; }
+.profile-avatar { width:29px; height:29px; display:grid; place-items:center; border-radius:50%; background:var(--lime); font:700 11px var(--font-display); }
+.logout-button { padding:8px 0; border:0; color:#777c74; background:none; font-size:10px; font-weight:600; cursor:pointer; }
+.logout-button:hover { color:var(--ink); }
+.dashboard-main { width:min(1100px,84%); margin:0 auto; }
+.welcome-row { padding:55px 0 34px; display:flex; align-items:end; justify-content:space-between; gap:20px; }
+.eyebrow { margin:0 0 12px; color:#858a81; font-size:9px; font-weight:700; letter-spacing:1.55px; }
+.live-dot { display:inline-block; width:7px; height:7px; margin-right:7px; border-radius:50%; background:#a7cf4d; vertical-align:1px; }
+.welcome-row h1 { margin:0; font:700 clamp(38px,5vw,53px)/1.08 var(--font-display); letter-spacing:-2.7px; }
+.welcome-copy { margin:8px 0 0; color:#858a82; font-size:12px; }
+.button { min-height:43px; padding:0 19px; display:inline-flex; align-items:center; justify-content:center; gap:18px; border:0; border-radius:999px; color:#fff; background:var(--ink); font-size:11px; font-weight:700; cursor:pointer; transition:transform .2s,background .2s; }
+.button:hover { background:#333a30; transform:translateY(-2px); }
+.stats-grid { display:grid; grid-template-columns:1.25fr 1fr 1fr; gap:14px; }
+.stat-card { min-height:163px; padding:21px 23px; position:relative; border:1px solid #eceee8; border-radius:11px; overflow:hidden; background:#fff; }
+.wallet-card { color:#fff; border-color:var(--ink); background:var(--ink); }
+.stat-top { display:flex; align-items:center; justify-content:space-between; }
+.stat-label { color:#868c82; font-size:9px; font-weight:700; letter-spacing:1.05px; }
+.wallet-card .stat-label { color:#b3b8ae; }
+.wallet-icon { color:var(--lime); font-size:20px; }
+.wallet-amount { margin:14px 0 2px; font:700 30px var(--font-display); letter-spacing:-1px; }
+.stat-caption { margin:4px 0 0; color:#858a82; font-size:10px; }
+.wallet-card .stat-caption { color:#b0b6ac; }
+.stat-number { margin:19px 0 2px; font:700 34px var(--font-display); letter-spacing:-1.5px; }
+.stat-decoration { position:absolute; right:21px; bottom:10px; color:#eff1e9; font-size:38px; }
+.booking-section { padding:55px 0 47px; }
+.section-heading { margin-bottom:22px; display:flex; align-items:end; justify-content:space-between; }
+.section-heading .eyebrow { margin-bottom:9px; }
+.section-heading h2 { margin:0; font:700 29px var(--font-display); letter-spacing:-1.4px; }
+.text-link { color:#61665e; font-size:10px; font-weight:700; }
+.text-link:hover { color:#89ad34; }
+.booking-list { display:grid; gap:10px; }
+.booking-item { min-height:86px; padding:14px 19px; display:grid; grid-template-columns:65px 1.4fr 1fr auto; align-items:center; gap:18px; border:1px solid #eceee8; border-radius:10px; background:#fff; }
+.booking-date { width:53px; min-height:54px; display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:7px; background:var(--paper); }
+.booking-date span:first-child { color:#7f857b; font-size:8px; font-weight:700; letter-spacing:1px; }
+.booking-date span:last-child { font:700 20px var(--font-display); }
+.booking-name { margin:0; font:700 14px var(--font-display); }
+.booking-location { margin:5px 0 0; color:#858a82; font-size:10px; }
+.booking-meta { color:#6d726a; font-size:10px; line-height:1.8; }
+.booking-price { color:var(--ink); font-size:11px; font-weight:700; text-align:right; }
+.booking-status { display:inline-block; margin-top:5px; padding:4px 7px; border-radius:99px; color:#52652f; background:#eff8d7; font-size:8px; font-weight:700; }
+.empty-bookings { padding:44px 20px; border:1px dashed #dfe2d9; border-radius:10px; text-align:center; background:#fff; }
+.empty-bookings[hidden] { display:none; }
+.empty-icon { width:43px; height:43px; margin:0 auto 13px; display:grid; place-items:center; border-radius:50%; background:#eef7d8; font-size:21px; }
+.empty-bookings h3 { margin:0; font:700 17px var(--font-display); }
+.empty-bookings p { margin:7px 0 17px; color:#858a82; font-size:11px; }
+.empty-bookings .button { min-height:38px; font-size:10px; }
+.dashboard-footer { padding:18px 0 24px; display:flex; justify-content:space-between; border-top:1px solid var(--line); color:#989d94; font-size:8px; font-weight:700; letter-spacing:1px; }
+.dashboard-footer p { margin:0; }
+.dashboard-footer span { color:#9fc340; }
+.toast { position:fixed; right:24px; bottom:24px; z-index:5; max-width:min(390px,calc(100vw - 32px)); padding:14px 19px; border-radius:9px; color:#fff; background:var(--ink); box-shadow:0 10px 30px #0002; font-size:12px; opacity:0; transform:translateY(12px); pointer-events:none; transition:opacity .2s,transform .2s; }
+.toast.is-visible { opacity:1; transform:translateY(0); }
+@media(max-width:760px) {
+  .dashboard-header { height:65px; padding:0 5%; }
+  .dashboard-nav { gap:14px; }
+  .dashboard-nav a { font-size:9px; }
+  .account-menu { gap:11px; }
+  .profile-button { font-size:0; gap:5px; }
+  .profile-button span:not(.profile-avatar) { font-size:10px; }
+  .logout-button { font-size:9px; }
+  .dashboard-main { width:90%; }
+  .welcome-row { padding-top:39px; }
+  .stats-grid { grid-template-columns:1fr 1fr; }
+  .wallet-card { grid-column:1/-1; }
+}
+@media(max-width:480px) {
+  .dashboard-header { flex-wrap:wrap; height:auto; min-height:62px; padding:12px 5%; gap:9px; }
+  .brand { font-size:19px; }
+  .dashboard-nav { order:3; width:100%; height:33px; justify-content:space-between; }
+  .account-menu { margin-left:auto; }
+  .dashboard-nav a { font-size:9px; }
+  .welcome-row { align-items:start; padding:33px 0 23px; }
+  .welcome-row h1 { font-size:39px; }
+  .welcome-copy { max-width:210px; font-size:10px; line-height:1.5; }
+  .welcome-row > .button { flex:0 0 auto; min-height:38px; padding:0 12px; gap:9px; font-size:9px; }
+  .stats-grid { gap:9px; }
+  .stat-card { min-height:133px; padding:17px 15px; }
+  .wallet-card { min-height:156px; }
+  .wallet-amount { font-size:27px; }
+  .stat-number { font-size:29px; }
+  .stat-decoration { right:13px; bottom:7px; font-size:30px; }
+  .booking-section { padding-top:40px; }
+  .section-heading h2 { font-size:26px; }
+  .booking-item { padding:12px; grid-template-columns:48px 1fr auto; gap:10px; }
+  .booking-date { width:44px; min-height:48px; }
+  .booking-name { font-size:12px; }
+  .booking-location { font-size:9px; }
+  .booking-meta { grid-column:2; grid-row:2; font-size:9px; }
+  .booking-price { grid-column:3; grid-row:1/3; }
+  .booking-price strong { display:block; }
+  .booking-status { font-size:7px; }
+  .dashboard-footer { font-size:7px; letter-spacing:.6px; }
+}

@@ -1,0 +1,177 @@
+.install-app-button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #dfe3d8;
+  border-radius: 999px;
+  color: #333a30;
+  background: #fff;
+  font: 700 10px/1 var(--font-body, "DM Sans", sans-serif);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.install-app-button:hover {
+  border-color: #b7cf83;
+  background: #f7faef;
+}
+
+.install-app-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.install-app-button:focus-visible,
+.pwa-install-close:focus-visible {
+  outline: 2px solid #98bd42;
+  outline-offset: 3px;
+}
+
+.install-app-button[hidden] {
+  display: none;
+}
+
+.auth-install-button {
+  margin-bottom: 18px;
+}
+
+.pwa-install-dialog {
+  width: min(420px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid #e8eae4;
+  border-radius: 18px;
+  color: #171a16;
+  background: #fff;
+  font-family: var(--font-body, "DM Sans", sans-serif);
+}
+
+.pwa-install-dialog::backdrop {
+  background: #10151099;
+  backdrop-filter: blur(3px);
+}
+
+.pwa-install-panel {
+  padding: 25px;
+}
+
+.pwa-install-panel h2 {
+  margin: 0;
+  font: 700 23px/1.2 var(--font-display, "Space Grotesk", sans-serif);
+}
+
+.pwa-install-panel p {
+  margin: 12px 0 20px;
+  color: #70766d;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.pwa-install-close {
+  min-height: 42px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: #171a16;
+  font: 700 12px var(--font-body, "DM Sans", sans-serif);
+  cursor: pointer;
+}
+
+.pwa-offline {
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  color: #171a16;
+  background: #f7f8f4;
+  font-family: "DM Sans", sans-serif;
+}
+
+.pwa-offline main {
+  width: min(100%, 440px);
+  padding: 34px;
+  border: 1px solid #e8eae4;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.pwa-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px 13px 13px 3px;
+  background: #d3f36b;
+  font: 700 25px "Space Grotesk", sans-serif;
+}
+
+.pwa-eyebrow {
+  margin: 26px 0 10px;
+  color: #858a81;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.pwa-offline h1 {
+  margin: 0;
+  font: 700 clamp(38px, 9vw, 52px)/1.08 "Space Grotesk", sans-serif;
+  letter-spacing: -2px;
+}
+
+.pwa-offline h1 span {
+  color: #a4ca43;
+}
+
+.pwa-offline main > p:not(.pwa-eyebrow) {
+  margin: 13px 0 24px;
+  color: #767b73;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.pwa-offline a {
+  min-height: 46px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  color: #fff;
+  background: #171a16;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 390px) {
+  .site-header .brand {
+    gap: 5px;
+    font-size: 16px;
+  }
+
+  .site-header .brand-mark {
+    width: 23px;
+    height: 23px;
+    font-size: 14px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .header-link {
+    font-size: 9px;
+  }
+
+  .button-small {
+    min-height: 31px;
+    padding: 0 7px;
+    font-size: 8px;
+  }
+
+  .install-app-button {
+    min-height: 30px;
+    padding: 0 6px;
+    font-size: 8px;
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "home": {
+    "brandName": "Ghuman Sport",
+    "heroEyebrow": "YOUR GAME. YOUR CITY.",
+    "heroLineOne": "Make room",
+    "heroLineTwo": "one more.",
+    "heroCopy": "The best courts in your city are just a few clicks away. Find your spot, bring your team, and get playing.",
+    "heroImageUrl": "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1400&q=85",
+    "heroBadgeText": "GOOD GAMES START HERE.",
+    "photoCaption": "Find your next favorite court",
+    "courtsEyebrow": "PICK YOUR PLAYGROUND",
+    "courtsHeading": "Courts worth showing up for.",
+    "courtsCopy": "Find a place to play, whatever your game.",
+    "howEyebrow": "LESS SCROLLING. MORE SCORING.",
+    "howHeading": "Your game plan, made simple.",
+    "howCopy": "From \"who's in?\" to kickoff, get your team together in no time.",
+    "howStepOneTitle": "Pick your spot",
+    "howStepOneCopy": "Browse great local courts by city, sport, and vibe.",
+    "howStepTwoTitle": "Lock it in",
+    "howStepTwoCopy": "Choose a time and send a request for admin approval.",
+    "howStepThreeTitle": "Show up & play",
+    "howStepThreeCopy": "Your crew, your court. The rest is all you.",
+    "footerMessage": "Good games bring us together.",
+    "themeColor": "lime"
+  },
+  "pages": {
+    "signIn": {
+      "visualEyebrow": "YOUR PEOPLE ARE WAITING.",
+      "visualHeading": "Game on.\nYou in?",
+      "visualCopy": "Your next court, your crew, and your bookings are right here.",
+      "visualLabel": "LESS TALK. MORE GAME.",
+      "panelEyebrow": "GOOD TO HAVE YOU BACK",
+      "panelHeading": "Sign in",
+      "panelCopy": "Pick up right where your last game left off.",
+      "demoNote": "Your sign-in is handled by Firebase. No real payment service is connected.",
+      "backLabel": "Back to",
+      "switchPrefix": "New around here?",
+      "switchLink": "Create an account"
+    },
+    "signUp": {
+      "visualEyebrow": "FIND YOUR PEOPLE. FIND YOUR GAME.",
+      "visualHeading": "Your next\ngreat game\nstarts here.",
+      "visualCopy": "Meet the crew, book the court, make a night of it.",
+      "visualLabel": "MADE FOR THE LOVE OF PLAY",
+      "panelEyebrow": "WELCOME TO THE CLUB",
+      "panelHeading": "Create your account",
+      "panelCopy": "A better game day is just around the corner.",
+      "fieldHint": "Use at least 8 characters. Your account is managed by Firebase Authentication.",
+      "demoNote": "Profile balance is not used for booking requests. There is no online payment.",
+      "backLabel": "Back to",
+      "switchPrefix": "Already part of the crew?",
+      "switchLink": "Sign in"
+    },
+    "dashboard": {
+      "eyebrow": "YOUR COURTLY SPACE",
+      "welcomeCopy": "Your games, your plans, all in one place.",
+      "balanceLabel": "YOUR PROFILE BALANCE",
+      "balanceCaption": "Profile value only · not charged for requests",
+      "upcomingLabel": "APPROVED UPCOMING",
+      "upcomingCaption": "Reservations approved by the admin",
+      "totalLabel": "BOOKING REQUESTS",
+      "totalCaption": "Requests, including those awaiting review",
+      "sectionEyebrow": "BOOKING REQUESTS",
+      "sectionHeading": "Your requests",
+      "emptyHeading": "No requests yet",
+      "emptyCopy": "Choose a court and send a request to get started."
+    },
+    "bookings": {
+      "eyebrow": "YOUR COURTLY SPACE",
+      "heading": "My booking requests",
+      "copy": "Requests are not reservations until an admin approves them.",
+      "sectionEyebrow": "ON YOUR CALENDAR",
+      "sectionHeading": "Your requests",
+      "filterAll": "All",
+      "filterUpcoming": "Upcoming",
+      "filterPlayed": "Played",
+      "emptyHeading": "No requests yet",
+      "emptyCopy": "Choose a court and send a request to get started.",
+      "noResultsCopy": "No bookings match this filter."
+    },
+    "bookingReview": {
+      "eyebrow": "LOCK IN YOUR GAME",
+      "heading": "Request a booking",
+      "copy": "Send your preferred court time for admin review.",
+      "courtLabel": "YOUR COURT",
+      "dateLabel": "Booking date",
+      "timeLabel": "Start time",
+      "summaryEyebrow": "BOOKING SUMMARY",
+      "summaryHeading": "Your total",
+      "priceLabel": "Court · 1 hour",
+      "balanceLabel": "Payment",
+      "whenLabel": "When",
+      "remainingLabel": "Request status",
+      "demoNote": "This sends a request only. It does not reserve a spot or charge your balance; wait for admin approval."
+    }
+  },
+  "cities": {
+    "karachi": {
+      "name": "Karachi",
+      "active": true
+    },
+    "lahore": {
+      "name": "Lahore",
+      "active": true
+    },
+    "islamabad": {
+      "name": "Islamabad",
+      "active": true
+    }
+  },
+  "sports": {
+    "football": {
+      "name": "Football",
+      "category": "Football",
+      "active": true
+    },
+    "basketball": {
+      "name": "Basketball",
+      "category": "Basketball",
+      "active": true
+    },
+    "padel": {
+      "name": "Padel",
+      "category": "Padel",
+      "active": true
+    },
+    "cricket": {
+      "name": "Cricket",
+      "category": "Cricket",
+      "active": true
+    }
+  },
+  "bookingTimes": [
+    "5:00 PM",
+    "6:00 PM",
+    "7:00 PM",
+    "8:00 PM",
+    "9:00 PM",
+    "10:00 PM",
+    "11:00 PM",
+    "12:00 AM",
+    "1:00 AM",
+    "2:00 AM",
+    "3:00 AM",
+    "4:00 AM",
+    "5:00 AM"
+  ],
+  "courts": {
+    "arena-5": {
+      "name": "Arena 5",
+      "cityId": "karachi",
+      "sportId": "football",
+      "address": "Gulshan-e-Iqbal · 5-a-side turf",
+      "description": "A five-a-side turf for quick, competitive games.",
+      "pricePerHour": 2500,
+      "capacityPerSlot": 1,
+      "imageUrl": "https://images.unsplash.com/photo-1518604666860-9ed391f76460?auto=format&fit=crop&w=800&q=80",
+      "tag": "TOP RATED",
+      "rating": 4.9,
+      "active": true
+    },
+    "the-hoops-club": {
+      "name": "The Hoops Club",
+      "cityId": "lahore",
+      "sportId": "basketball",
+      "address": "Gulberg III · Indoor hardwood",
+      "description": "Indoor hardwood ready for your next game.",
+      "pricePerHour": 1800,
+      "capacityPerSlot": 1,
+      "imageUrl": "https://images.unsplash.com/photo-1504450758481-7338eba7524a?auto=format&fit=crop&w=800&q=80",
+      "tag": "OPEN LATE",
+      "rating": 4.8,
+      "active": true
+    },
+    "rally-house": {
+      "name": "Rally House",
+      "cityId": "islamabad",
+      "sportId": "padel",
+      "address": "F-7 Markaz · Panoramic court",
+      "description": "A panoramic court for fast-paced rallies.",
+      "pricePerHour": 3200,
+      "capacityPerSlot": 1,
+      "imageUrl": "https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=800&q=80",
+      "tag": "JUST ADDED",
+      "rating": 4.9,
+      "active": true
+    },
+    "boundary-social": {
+      "name": "Boundary Social",
+      "cityId": "karachi",
+      "sportId": "cricket",
+      "address": "DHA Phase 6 · 6-a-side nets",
+      "description": "Six-a-side nets for your crew.",
+      "pricePerHour": 2000,
+      "capacityPerSlot": 1,
+      "imageUrl": "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=800&q=80",
+      "tag": "CREW FAVORITE",
+      "rating": 4.7,
+      "active": true
+    }
+  }
+}

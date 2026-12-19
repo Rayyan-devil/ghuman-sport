@@ -1,0 +1,30 @@
+.booking-page-error { margin:0 0 16px; padding:12px 15px; border:1px solid #e8c9c4; border-radius:8px; color:#a03c35; background:#fff6f4; font-size:11px; }
+.booking-page-error[hidden],.booking-form-error[hidden] { display:none; }
+.checkout-layout { padding-bottom:60px; display:grid; grid-template-columns:minmax(0,1.35fr) minmax(270px,.8fr); align-items:start; gap:18px; }
+.booking-review-card,.booking-summary { padding:27px; border:1px solid #eceee8; border-radius:12px; background:#fff; }
+.booking-review-card h2,.booking-summary h2 { margin:0; font:700 26px/1.2 var(--font-display); letter-spacing:-1px; }
+.court-category { margin:7px 0 27px; color:var(--muted); font-size:11px; }
+.booking-label { display:block; margin:18px 0 8px; font-size:10px; font-weight:700; }
+.booking-label span { color:var(--muted); font-weight:500; }
+.booking-review-card input,.booking-review-card select { width:100%; min-height:47px; padding:0 12px; border:1px solid #e4e6df; border-radius:7px; color:var(--ink); background:#fff; font:500 12px var(--font-body); }
+.booking-review-card input:focus-visible,.booking-review-card select:focus-visible { outline:2px solid #a6ca55; outline-offset:2px; border-color:#a6ca55; }
+.booking-review-card select { color-scheme:light; cursor:pointer; }
+.booking-form-error { margin:9px 0 0; color:#a03c35; font-size:10px; }
+.profile-error { margin:0 0 8px; line-height:1.5; }
+.availability-status { margin:12px 0 0; color:#496627; font-size:11px; line-height:1.5; }
+.availability-status.is-unavailable,.availability-status.is-error { color:#a03c35; }
+.availability-status[hidden],.availability-retry[hidden] { display:none; }
+.availability-retry { margin-top:8px; padding:0; border:0; color:var(--ink); background:transparent; font:700 10px var(--font-body); text-decoration:underline; cursor:pointer; }
+.booking-summary { position:sticky; top:20px; }
+.booking-summary > .eyebrow { margin-bottom:9px; }
+.summary-row { padding:17px 0; display:flex; align-items:center; justify-content:space-between; gap:12px; border-bottom:1px solid var(--line); color:#70766d; font-size:10px; }
+.summary-row strong { color:var(--ink); font-size:11px; text-align:right; }
+.summary-total { margin-top:4px; color:var(--ink); font-weight:700; }
+.confirm-booking { width:100%; margin-top:21px; justify-content:space-between; }
+.confirm-booking:disabled { cursor:not-allowed; opacity:.5; transform:none; }
+.booking-summary .demo-note { margin:16px 0 0; padding:0; border:0; text-align:left; }
+@media(max-width:760px) {
+  .checkout-layout { grid-template-columns:1fr; gap:13px; }
+  .booking-review-card,.booking-summary { padding:22px; }
+  .booking-summary { position:static; }
+}

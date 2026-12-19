@@ -1,0 +1,17 @@
+{
+  "name": "ghuman-sport-booking",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "firebase emulators:start --only auth,database,hosting",
+    "deploy": "firebase deploy --only hosting,database",
+    "test": "node --test functions/booking-utils.test.js functions/catalog-utils.test.js rtdb_booking_utils.test.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.7.0",
+    "firebase-functions": "^7.4.1"
+  },
+  "devDependencies": {
+    "firebase-tools": "^16.0.1"
+  }
+}

@@ -1,0 +1,5 @@
+:root[data-brand-theme="ocean"] { --lime: #8fe0ce; }
+:root[data-brand-theme="sky"] { --lime: #a9d8ff; }
+:root[data-brand-theme="coral"] { --lime: #ffbb9b; }
+:root[data-brand-theme="violet"] { --lime: #d6b8ff; }
+.site-copy-lines { white-space: pre-line; }

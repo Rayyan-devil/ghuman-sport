@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Find and book your next sports court with Ghuman Sport." />
+    <meta name="theme-color" content="#d3f36b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Ghuman Sport" />
+    <title>Ghuman Sport — Find your game</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="site_theme.css" />
+    <link rel="stylesheet" href="pwa.css" />
+    <script type="module" src="pwa.js"></script>
+    <script type="module" src="site_theme.js"></script>
+    <script type="module" src="script.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Ghuman Sport home"><span class="brand-mark">G</span> <span class="brand-name">Ghuman Sport</span><span class="brand-dot">.</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#courts">Explore courts</a>
+        <a href="#how-it-works">How it works</a>
+      </nav>
+      <div class="header-actions" id="header-actions">
+        <button class="install-app-button" data-pwa-install type="button">Install</button>
+        <a class="header-link" href="signin_index.html">Sign in</a>
+        <a class="button button-dark button-small" href="signup_index.html">Create account</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <p class="eyebrow"><span class="live-dot"></span> <span id="hero-eyebrow">YOUR GAME. YOUR CITY.</span></p>
+          <h1><span id="hero-line-one">Make room</span><br />for <span id="hero-line-two">one more.</span></h1>
+          <p class="hero-copy" id="hero-copy">The best courts in your city are just a few clicks away. Find your spot, bring your team, and get playing.</p>
+          <a class="button button-lime" href="#courts">Find your court <span aria-hidden="true">↗</span></a>
+          <div class="hero-note"><span class="avatar-stack"><i>G</i><i>S</i><i>+</i></span><span><strong id="active-court-count">—</strong> active courts ready for your next game</span></div>
+        </div>
+        <div class="hero-photo" id="hero-photo" role="img" aria-label="Players enjoying a game on a sports court">
+          <img class="hero-image" id="hero-image" alt="" />
+          <div class="photo-badge"><span id="hero-brand-name">GHUMAN SPORT</span><strong id="hero-badge-text">GOOD GAMES<br />START HERE.</strong></div>
+          <div class="photo-caption"><span class="caption-icon">↗</span><span id="photo-caption-text">Find your next<br />favorite court</span></div>
+        </div>
+        <div class="hero-index">01 — 04</div>
+      </section>
+
+      <section class="search-section" aria-label="Search for courts">
+        <form class="search-bar" id="search-form">
+          <label class="search-field"><span class="field-icon">⌖</span><span class="field-content"><span class="field-label">CITY</span><select id="search-city" aria-label="Choose city" disabled><option value="" selected>Loading cities…</option></select></span></label>
+          <label class="search-field"><span class="field-icon">⌁</span><span class="field-content"><span class="field-label">SPORT</span><select id="search-sport" aria-label="Choose sport" disabled><option value="all">Any sport</option></select></span></label>
+          <label class="search-field"><span class="field-icon">▦</span><span class="field-content"><span class="field-label">DATE</span><input id="search-date" type="date" aria-label="Choose date" /></span></label>
+          <label class="search-field"><span class="field-icon">◷</span><span class="field-content"><span class="field-label">START TIME</span><select id="search-time" aria-label="Choose time" disabled><option value="">Loading times…</option></select></span></label>
+          <button class="button button-dark search-submit" type="submit">Search courts <span aria-hidden="true">→</span></button>
+        </form>
+      </section>
+
+      <section class="courts-section section-wrap" id="courts">
+        <div class="section-heading">
+          <div><p class="eyebrow" id="courts-eyebrow">PICK YOUR PLAYGROUND</p><h2 id="courts-heading">Courts worth showing up for<span class="brand-dot">.</span></h2><p class="section-copy" id="courts-copy">Find a place to play, whatever your game.</p></div>
+          <a class="text-link" href="#courts">Explore all courts <span>↗</span></a>
+        </div>
+        <div class="filter-row" id="sport-filters" role="group" aria-label="Filter courts by sport">
+          <button class="filter-chip is-active" data-filter="all" type="button">All courts</button>
+        </div>
+        <p class="results-message" id="results-message" aria-live="polite">Loading courts from the server…</p>
+        <div class="court-grid" id="court-grid"></div>
+        <p class="empty-message" id="empty-message" hidden>No courts match those filters yet. Try another city or sport.</p>
+      </section>
+
+      <section class="how-section" id="how-it-works">
+        <div class="how-intro"><p class="eyebrow" id="how-eyebrow">LESS SCROLLING. MORE SCORING.</p><h2 id="how-heading">Your game plan, made simple<span class="brand-dot">.</span></h2><p id="how-copy">From "who's in?" to kickoff, get your team together in no time.</p></div>
+        <div class="steps">
+          <article class="step"><span class="step-number">01</span><div class="step-icon">⌖</div><h3 id="how-step-one-title">Pick your spot</h3><p id="how-step-one-copy">Browse great local courts by city, sport, and vibe.</p></article>
+          <article class="step"><span class="step-number">02</span><div class="step-icon">▦</div><h3 id="how-step-two-title">Send a request</h3><p id="how-step-two-copy">Choose a time and wait for admin approval.</p></article>
+          <article class="step"><span class="step-number">03</span><div class="step-icon">↗</div><h3 id="how-step-three-title">Show up & play</h3><p id="how-step-three-copy">Your crew, your court. The rest is all you.</p></article>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><a class="brand" href="index.html"><span class="brand-mark">G</span> <span class="brand-name">Ghuman Sport</span><span class="brand-dot">.</span></a><p id="footer-message">Good games bring us together.</p><span id="footer-legal">© 2026 Ghuman Sport · Demo booking experience</span></footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

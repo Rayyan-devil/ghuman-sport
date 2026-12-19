@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#d3f36b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Ghuman Sport" />
+    <title>Create your account — Ghuman Sport</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="signup_style.css" />
+    <link rel="stylesheet" href="site_theme.css" />
+    <link rel="stylesheet" href="pwa.css" />
+    <script type="module" src="pwa.js"></script>
+    <script type="module" src="site_theme.js"></script>
+    <script type="module" src="signup_script.js"></script>
+  </head>
+  <body class="auth-page">
+    <a class="brand auth-brand" href="index.html"><span class="brand-mark">G</span> Ghuman Sport<span class="brand-dot">.</span></a>
+    <main class="auth-layout">
+      <section class="auth-visual signup-visual">
+        <div class="visual-copy"><p class="eyebrow"><span class="live-dot"></span> <span data-site-copy="signUp.visualEyebrow">FIND YOUR PEOPLE. FIND YOUR GAME.</span></p><h1 class="site-copy-lines" data-site-copy="signUp.visualHeading">Your next<br />great game<br />starts <span>here.</span></h1><p data-site-copy="signUp.visualCopy">Meet the crew, book the court, make a night of it.</p></div>
+        <span class="visual-label" data-site-copy="signUp.visualLabel">MADE FOR THE LOVE OF PLAY</span>
+      </section>
+      <section class="auth-panel">
+        <div class="auth-form-wrap">
+          <button class="install-app-button auth-install-button" data-pwa-install type="button">Install</button>
+          <a class="back-link" href="index.html">← <span data-site-copy="signUp.backLabel">Back to</span> <span data-site-brand>Ghuman Sport</span></a>
+          <p class="eyebrow" data-site-copy="signUp.panelEyebrow">WELCOME TO THE CLUB</p>
+          <h2 data-site-copy="signUp.panelHeading">Create your account</h2>
+          <p class="form-subtitle" data-site-copy="signUp.panelCopy">A better game day is just around the corner.</p>
+          <form id="signup-form" novalidate>
+            <label class="input-label" for="signup-name">Your name</label>
+            <input id="signup-name" name="name" type="text" autocomplete="name" placeholder="e.g. Alex Morgan" required minlength="2" />
+            <label class="input-label" for="signup-email">Email address</label>
+            <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            <label class="input-label" for="signup-password">Password</label>
+            <div class="password-field">
+              <input id="signup-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required minlength="8" />
+              <button class="password-toggle" id="signup-password-toggle" type="button" aria-label="Show password" aria-controls="signup-password" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path class="password-eye-slash" d="m3 3 18 18"></path>
+                </svg>
+              </button>
+            </div>
+            <p class="field-hint" data-site-copy="signUp.fieldHint">Use at least 8 characters. Your account is managed by Firebase Authentication.</p>
+            <button class="button button-dark auth-submit" type="submit">Create account <span>→</span></button>
+            <p class="form-error" id="signup-error" role="alert"></p>
+          </form>
+          <p class="auth-switch"><span data-site-copy="signUp.switchPrefix">Already part of the crew?</span> <a href="signin_index.html" data-site-copy="signUp.switchLink">Sign in</a></p>
+          <p class="demo-note">Your profile balance is not used for booking requests. There is no online payment.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
