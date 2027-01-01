@@ -376,3 +376,26 @@ body{background:var(--cream)}
 :root[data-mode="dark"] .booking-review-card label,
 :root[data-mode="dark"] .booking-summary p,
 :root[data-mode="dark"] .booking-summary span{color:#c9c2b2}
+
+/* --- Toggle never hides + hard light/dark difference --- */
+.theme-toggle{opacity:1!important;visibility:visible!important;transform:none!important;
+  transition:none!important;position:relative;z-index:50;flex:0 0 auto;
+  background:var(--signal)!important;color:#fff!important;border:2px solid var(--coal)!important;
+  box-shadow:3px 3px 0 var(--coal)}
+:root[data-mode="dark"] .theme-toggle{background:#fff6e9!important;color:#0a0a0a!important;
+  border-color:var(--signal)!important;box-shadow:3px 3px 0 var(--signal)}
+/* LIGHT: cream everywhere */
+:root[data-mode="light"] body{background:#fff6e9;color:#171a16}
+:root[data-mode="light"] .section-wrap,:root[data-mode="light"] .courts-section{background:#fff6e9}
+:root[data-mode="light"] .court-card{background:#fff;color:#171a16}
+:root[data-mode="light"] .auth-panel{background:#fff6e9;color:#171a16}
+:root[data-mode="light"] .auth-form-wrap h2{color:#171a16}
+/* DARK: black everywhere, clear difference */
+:root[data-mode="dark"] body{background:#050505;color:#fff6e9}
+:root[data-mode="dark"] .section-wrap,:root[data-mode="dark"] .courts-section{background:#050505}
+:root[data-mode="dark"] .court-card{background:#141210;color:#fff6e9}
+:root[data-mode="dark"] .auth-panel{background:#050505;color:#fff6e9}
+:root[data-mode="dark"] .auth-form-wrap h2{color:#fff6e9}
+:root[data-mode="dark"] .site-header{background:rgba(5,5,5,.92);border-bottom-color:var(--signal)}
+:root[data-mode="dark"] .brand,:root[data-mode="dark"] .main-nav a,
+:root[data-mode="dark"] .header-link{color:#fff6e9}
