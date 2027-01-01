@@ -293,3 +293,16 @@ watchPublicSiteConfig(config => {
     '<span>Good games start here.</span></div>';
   if (old) old.replaceWith(footer); else document.body.appendChild(footer);
 })();
+
+// Always open fresh: hard-refresh once per open with cache-busting URL.
+(function freshOpen() {
+  try {
+    if (sessionStorage.getItem('ghuman-fresh')) return;
+    sessionStorage.setItem('ghuman-fresh', '1');
+    const url = new URL(location.href);
+    if (!url.searchParams.has('fresh')) {
+      url.searchParams.set('fresh', Date.now().toString(36));
+      location.replace(url.toString());
+    }
+  } catch (e) { /* private mode: skip */ }
+})();
