@@ -465,3 +465,29 @@ body>.theme-toggle{position:fixed;top:18px;right:5%;z-index:60}
   .text-link{margin-top:8px}
   .filter-row{padding-bottom:8px}
 }
+
+/* --- ADMIN page full theme, light and dark --- */
+.admin-header{background:#0a0a0a;color:#fff6e9;border-bottom:3px solid var(--signal);flex-wrap:wrap;row-gap:8px}
+.admin-header .brand,.admin-header nav a,.admin-header nav button{color:#fff6e9}
+:root[data-mode="light"] body:has(.admin-main){background:#fff6e9;color:#171a16}
+:root[data-mode="dark"] body:has(.admin-main){background:#050505;color:#fff6e9}
+.access-card,.editor-section,.record-card,.booking-request-card{border-radius:6px}
+:root[data-mode="light"] .access-card,:root[data-mode="light"] .editor-section,
+:root[data-mode="light"] .record-card,:root[data-mode="light"] .booking-request-card{
+  background:#fff;color:#171a16;border:2px solid #0a0a0a;box-shadow:6px 6px 0 #0a0a0a}
+:root[data-mode="dark"] .access-card,:root[data-mode="dark"] .editor-section,
+:root[data-mode="dark"] .record-card,:root[data-mode="dark"] .booking-request-card{
+  background:#141210;color:#fff6e9;border:2px solid #fff6e9;box-shadow:6px 6px 0 var(--signal)}
+.primary-button{background:linear-gradient(120deg,var(--signal),var(--signal2));color:#fff;
+  border-radius:4px;text-transform:uppercase;font-weight:700}
+.secondary-button{border-radius:4px;text-transform:uppercase;font-weight:700}
+:root[data-mode="dark"] .secondary-button{background:#141210;color:#fff6e9;border-color:#fff6e9}
+:root[data-mode="dark"] .admin-form input,:root[data-mode="dark"] .admin-form select,
+:root[data-mode="dark"] .admin-form textarea{background:#0a0a0a;color:#fff6e9;border-color:#4a5048}
+:root[data-mode="dark"] .section-help,:root[data-mode="dark"] .admin-status{color:#c9c2b2}
+.page-heading h1,.section-title h2{text-transform:uppercase}
+@media(max-width:720px){
+  .admin-main{width:92%}
+  .availability-fields{grid-template-columns:1fr 1fr}
+  .form-actions{flex-wrap:wrap;gap:10px}
+}
