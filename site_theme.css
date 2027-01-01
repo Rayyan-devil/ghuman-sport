@@ -451,3 +451,17 @@ body>.theme-toggle{position:fixed;top:18px;right:5%;z-index:60}
   .header-actions .install-app-button{display:none}
 }
 @media(max-width:380px){.court-grid{grid-template-columns:1fr}}
+
+/* --- Logged-in header + courts section both themes --- */
+.header-actions{flex-wrap:wrap;row-gap:8px}
+.theme-toggle{order:99}
+.section-heading{flex-wrap:wrap}
+.text-link{white-space:normal}
+:root[data-mode="light"] .courts-section,:root[data-mode="light"] .section-wrap{background:#fff6e9;color:#171a16}
+:root[data-mode="light"] .section-heading h2{color:#171a16}
+:root[data-mode="dark"] .courts-section,:root[data-mode="dark"] .section-wrap{background:#050505;color:#fff6e9}
+@media(max-width:720px){
+  .section-heading{align-items:flex-start}
+  .text-link{margin-top:8px}
+  .filter-row{padding-bottom:8px}
+}
