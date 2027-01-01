@@ -420,3 +420,34 @@ body{background:var(--cream)}
 .hero-content.reveal{opacity:1;transform:none}
 .site-header,.dashboard-header{z-index:50}
 .theme-toggle.auth-toggle{position:fixed;top:20px;right:5%;z-index:60}
+
+/* --- Agent team mobile fixes --- */
+.theme-toggle{width:104px;min-width:104px;height:40px;padding:0;order:-1;white-space:nowrap;overflow:hidden}
+body>.theme-toggle{position:fixed;top:18px;right:5%;z-index:60}
+:root[data-mode="light"]{color-scheme:light}
+:root[data-mode="dark"]{color-scheme:dark}
+:root[data-mode="dark"] .access-card,:root[data-mode="dark"] .editor-section,
+:root[data-mode="dark"] .record-card,:root[data-mode="dark"] .booking-request-card,
+:root[data-mode="dark"] .uid-row{background:#171a16;color:#fff6e9;border-color:#2a2f28}
+:root[data-mode="dark"] .form-actions{background:#ff5a1f}
+:root[data-mode="dark"] .form-actions p{color:#fff}
+:root[data-mode="dark"] .booking-page-error{background:#3a1712;color:#ffb4a6;border-color:#6e2a20}
+:root[data-mode="dark"] .booking-filter.is-active{color:#0a0a0a}
+:root[data-mode="dark"] .password-toggle{color:#c9c2b2}
+:root[data-mode="dark"] .auth-form-wrap input::placeholder{color:#9aa392}
+:root[data-mode="light"] .auth-form-wrap input,
+:root[data-mode="light"] .booking-review-card input,
+:root[data-mode="light"] .booking-review-card select{border-color:#cbbfa8}
+.booking-review-card select{color-scheme:inherit}
+@media(max-width:720px){
+  input,select,textarea{font-size:16px!important}
+  .court-info h3{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .book-button{font-size:10px;padding:9px 10px;white-space:nowrap}
+  .photo-badge span,.photo-badge strong{overflow-wrap:normal}
+  .auth-visual{overflow:hidden}
+  .auth-panel .button,.confirm-booking{transform:none}
+  .dashboard-nav{gap:10px}.dashboard-nav a{white-space:nowrap}
+  .demo-note{font-size:10px;color:#6f6a5e}
+  .header-actions .install-app-button{display:none}
+}
+@media(max-width:380px){.court-grid{grid-template-columns:1fr}}
