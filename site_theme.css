@@ -120,3 +120,38 @@ input:focus, textarea:focus { border-color: var(--accent) !important; box-shadow
   .hero h1 { letter-spacing: -3px; }
   .theme-toggle { padding: 0 12px; }
 }
+
+/* --- Mobile view fix: no right-left extra space, no zoom-out overflow --- */
+html, body { overflow-x: clip; max-width: 100%; }
+*, *::before, *::after { min-width: 0; }
+img, video, canvas, svg { max-width: 100%; }
+.hero, .search-section, .section-wrap, .how-section, .site-footer { max-width: 100vw; overflow-x: clip; }
+.court-grid, .steps, .search-bar { max-width: 100%; }
+.brand-name { overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 720px) {
+  .site-header { height: auto; min-height: 64px; padding: 10px 4%; gap: 10px; flex-wrap: wrap; }
+  .brand { font-size: 18px; }
+  .header-actions { gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+  /* long email in header was pushing the whole page wider than the screen */
+  .header-actions > :not(a):not(button) { max-width: 38vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .main-nav { display: none; }
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero-content { padding: 44px 6% 34px; }
+  .hero-photo { min-height: 320px; }
+  .photo-badge { width: 104px; height: 104px; right: 5%; top: 22px; }
+  .search-section { padding: 18px 5%; }
+  .search-bar { grid-template-columns: 1fr 1fr; gap: 14px 12px; min-height: 0; }
+  .search-field { padding: 0; border-right: 0; }
+  .search-submit { grid-column: 1 / -1; margin-left: 0; width: 100%; }
+  .section-wrap { padding: 56px 5% 64px; }
+  .court-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .court-image { height: 140px; }
+  .how-section { grid-template-columns: 1fr; padding: 56px 6%; gap: 30px; }
+  .steps { grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .site-footer { flex-wrap: wrap; padding: 24px 6%; }
+}
+@media (max-width: 430px) {
+  .court-grid { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .hero h1 { font-size: clamp(44px, 13.5vw, 60px); }
+}
