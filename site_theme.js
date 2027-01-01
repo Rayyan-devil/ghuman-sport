@@ -225,3 +225,46 @@ watchPublicSiteConfig(config => {
     if ((a.getAttribute('href') || '').split('#')[0] === here) a.classList.add('is-active');
   });
 })();
+
+// Custom dropdowns for search selects (city / sport / start time).
+(function customDropdowns() {
+  const build = select => {
+    if (select.dataset.dd) return;
+    select.dataset.dd = '1';
+    const wrap = document.createElement('div'); wrap.className = 'custom-dd';
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'custom-dd-btn';
+    const list = document.createElement('div'); list.className = 'custom-dd-list';
+    const sync = () => {
+      btn.textContent = select.options[select.selectedIndex]?.textContent || '';
+      list.querySelectorAll('.custom-dd-item').forEach((item, i) =>
+        item.classList.toggle('is-selected', i === select.selectedIndex));
+    };
+    const fill = () => {
+      list.innerHTML = '';
+      [...select.options].forEach((opt, i) => {
+        const item = document.createElement('button');
+        item.type = 'button'; item.className = 'custom-dd-item'; item.textContent = opt.textContent;
+        item.addEventListener('click', () => {
+          select.selectedIndex = i;
+          select.dispatchEvent(new Event('change', { bubbles: true }));
+          wrap.classList.remove('open'); sync();
+        });
+        list.appendChild(item);
+      });
+      sync();
+    };
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      document.querySelectorAll('.custom-dd.open').forEach(d => { if (d !== wrap) d.classList.remove('open'); });
+      fill(); wrap.classList.toggle('open');
+    });
+    document.addEventListener('click', () => wrap.classList.remove('open'));
+    select.classList.add('dd-hidden');
+    select.after(wrap); wrap.append(btn, list); fill();
+    new MutationObserver(fill).observe(select, { childList: true });
+    select.addEventListener('change', sync);
+  };
+  const scan = () => document.querySelectorAll('.search-field select').forEach(build);
+  scan();
+  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+})();
