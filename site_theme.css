@@ -399,3 +399,24 @@ body{background:var(--cream)}
 :root[data-mode="dark"] .site-header{background:rgba(5,5,5,.92);border-bottom-color:var(--signal)}
 :root[data-mode="dark"] .brand,:root[data-mode="dark"] .main-nav a,
 :root[data-mode="dark"] .header-link{color:#fff6e9}
+
+/* --- Agent audit fixes: toggle width, light hero, auth toggle --- */
+.theme-toggle{min-width:96px;text-align:center}
+@media(max-width:720px){
+  .site-header{flex-wrap:wrap}
+  .header-actions{flex-wrap:wrap}
+  .theme-toggle{min-width:88px;padding:0 10px}
+}
+:root[data-mode="light"] .hero{background:var(--cream);color:#171a16}
+:root[data-mode="light"] .hero h1 #hero-line-one{color:#171a16}
+:root[data-mode="light"] .hero-copy{color:#5f665c}
+:root[data-mode="light"] .how-section{background:#fff;color:#171a16}
+:root[data-mode="light"] .how-intro>p:last-child,
+:root[data-mode="light"] .step p{color:#5f665c}
+:root[data-mode="light"] .site-footer{background:var(--cream);color:#171a16}
+:root[data-mode="light"] .site-footer p,
+:root[data-mode="light"] .site-footer>span{color:#5f665c}
+:root[data-mode="dark"] .section-heading h2{color:#fff6e9}
+.hero-content.reveal{opacity:1;transform:none}
+.site-header,.dashboard-header{z-index:50}
+.theme-toggle.auth-toggle{position:fixed;top:20px;right:5%;z-index:60}
