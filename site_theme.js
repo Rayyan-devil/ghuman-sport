@@ -140,3 +140,53 @@ watchPublicSiteConfig(config => {
   ensure();
   new MutationObserver(ensure).observe(document.body, { childList: true, subtree: true });
 })();
+
+// Mobile hamburger + right slide drawer on every page.
+(function addDrawer() {
+  if (document.querySelector('.hamburger')) return;
+  const header = document.querySelector('header') || document.querySelector('.site-header, .dashboard-header, .admin-header');
+  const burger = document.createElement('button');
+  burger.type = 'button'; burger.className = 'hamburger'; burger.textContent = '☰';
+  burger.setAttribute('aria-label', 'Open menu');
+  const backdrop = document.createElement('div'); backdrop.className = 'drawer-backdrop';
+  const drawer = document.createElement('nav'); drawer.className = 'drawer';
+  const close = document.createElement('button');
+  close.type = 'button'; close.className = 'drawer-close'; close.textContent = '✕';
+  drawer.appendChild(close);
+  const links = [
+    ['Home', 'index.html'], ['Explore courts', 'index.html#courts'],
+    ['My account', 'city_index.html'], ['My bookings', 'mybooking_index.html'],
+    ['Book now', 'booknow_index.html'], ['Sign in', 'signin_index.html'],
+    ['Create account', 'signup_index.html'], ['Admin', 'admin_index.html']
+  ];
+  links.forEach(([label, href]) => {
+    const a = document.createElement('a'); a.textContent = label; a.href = href; drawer.appendChild(a);
+  });
+  // Sign out inside drawer triggers the page's own sign-out button if present.
+  const signOut = document.createElement('button');
+  signOut.type = 'button'; signOut.className = 'drawer-link'; signOut.textContent = 'Sign out';
+  signOut.addEventListener('click', () => {
+    const real = [...document.querySelectorAll('button, a')]
+      .find(el => /sign out|logout/i.test(el.textContent) && !el.closest('.drawer'));
+    if (real) real.click(); else location.href = 'signin_index.html';
+  });
+  drawer.appendChild(signOut);
+  const toggle = document.createElement('button');
+  toggle.type = 'button'; toggle.className = 'theme-toggle drawer-toggle';
+  const root = document.documentElement;
+  const sync = () => { toggle.textContent = root.dataset.mode === 'dark' ? '☀ Light' : '🌙 Dark'; };
+  sync();
+  toggle.addEventListener('click', () => {
+    root.dataset.mode = root.dataset.mode === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('ghuman-mode', root.dataset.mode); sync();
+  });
+  drawer.appendChild(toggle);
+  document.body.append(backdrop, drawer);
+  if (header) header.appendChild(burger);
+  else { burger.style.cssText = 'position:fixed;top:16px;right:5%;z-index:80'; document.body.appendChild(burger); }
+  const setOpen = open => document.body.classList.toggle('drawer-open', open);
+  burger.addEventListener('click', () => setOpen(true));
+  close.addEventListener('click', () => setOpen(false));
+  backdrop.addEventListener('click', () => setOpen(false));
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+})();
