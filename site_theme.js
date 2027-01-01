@@ -217,3 +217,11 @@ watchPublicSiteConfig(config => {
     if (e.key === 'Escape') document.body.classList.remove('drawer-open');
   });
 })();
+
+// Drawer active page highlight.
+(function drawerActive() {
+  const here = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.drawer a').forEach(a => {
+    if ((a.getAttribute('href') || '').split('#')[0] === here) a.classList.add('is-active');
+  });
+})();
