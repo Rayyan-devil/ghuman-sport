@@ -107,3 +107,14 @@ watchPublicSiteConfig(config => {
     }).observe(grid, { childList: true });
   }
 })();
+
+// Sports marquee strip under the hero (home page only).
+(function addMarquee() {
+  const hero = document.querySelector('.hero');
+  if (!hero || document.querySelector('.marquee-strip')) return;
+  const strip = document.createElement('div');
+  strip.className = 'marquee-strip';
+  const words = 'BOOK YOUR COURT ✦ PLAY MORE ✦ GHUMAN SPORT ✦ YOUR GAME YOUR CITY ✦ ';
+  strip.innerHTML = '<div>' + words.repeat(4) + '</div>';
+  hero.after(strip);
+})();
