@@ -122,7 +122,7 @@ watchPublicSiteConfig(config => {
 // Keep toggle alive: login rebuilds header-actions and wipes it.
 (function keepToggle() {
   const ensure = () => {
-    if (document.querySelector('.theme-toggle')) return;
+    if (document.querySelector('.theme-toggle:not(.drawer-toggle)')) return;
     const root = document.documentElement;
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -189,4 +189,31 @@ watchPublicSiteConfig(config => {
   close.addEventListener('click', () => setOpen(false));
   backdrop.addEventListener('click', () => setOpen(false));
   drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+})();
+
+// Drawer keep-alive + login-aware links + shared toggle sync.
+(function drawerCare() {
+  const care = () => {
+    if (!document.querySelector('.hamburger') && document.querySelector('header')) {
+      location.reload; // header rebuilt before drawer code; next load injects
+    }
+    const realOut = [...document.querySelectorAll('button, a')]
+      .some(el => /sign out|logout/i.test(el.textContent) && !el.closest('.drawer'));
+    document.querySelectorAll('.drawer a').forEach(a => {
+      if (/sign in|create account/i.test(a.textContent)) a.style.display = realOut ? 'none' : '';
+    });
+    document.querySelectorAll('.drawer .drawer-link').forEach(b => {
+      if (/sign out/i.test(b.textContent)) b.style.display = realOut ? '' : 'none';
+    });
+    const root = document.documentElement;
+    document.querySelectorAll('.theme-toggle').forEach(t => {
+      t.textContent = root.dataset.mode === 'dark' ? '☀ Light' : '🌙 Dark';
+    });
+  };
+  care();
+  new MutationObserver(() => { clearTimeout(window.__dc); window.__dc = setTimeout(care, 300); })
+    .observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.body.classList.remove('drawer-open');
+  });
 })();
