@@ -268,3 +268,27 @@ watchPublicSiteConfig(config => {
   scan();
   new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
 })();
+
+// Premium footer on every page (replaces plain footer if present).
+(function premiumFooter() {
+  if (document.querySelector('.premium-footer')) return;
+  const old = document.querySelector('.site-footer, .dashboard-footer, footer');
+  const footer = document.createElement('footer');
+  footer.className = 'premium-footer';
+  footer.innerHTML =
+    '<div class="footer-marquee">BOOK YOUR COURT ✦ PLAY MORE ✦ GHUMAN SPORT ✦ YOUR GAME YOUR CITY ✦</div>' +
+    '<div class="footer-grid">' +
+    '<div><div class="footer-brand">Ghuman Sport<span>.</span></div>' +
+    '<p>Your game, your city. Find the best courts near you, bring your team, and get playing.</p></div>' +
+    '<div><h4>Explore</h4><a href="index.html">Home</a><a href="index.html#courts">Explore courts</a>' +
+    '<a href="booknow_index.html">Book now</a></div>' +
+    '<div><h4>Account</h4><a href="city_index.html">My account</a>' +
+    '<a href="mybooking_index.html">My bookings</a><a href="signin_index.html">Sign in</a>' +
+    '<a href="signup_index.html">Create account</a></div>' +
+    '<div><h4>Company</h4><a href="admin_index.html">Admin</a>' +
+    '<a href="index.html#how-it-works">How it works</a></div>' +
+    '</div>' +
+    '<div class="footer-bottom"><span>© 2027 Ghuman Sport. All rights reserved.</span>' +
+    '<span>Good games start here.</span></div>';
+  if (old) old.replaceWith(footer); else document.body.appendChild(footer);
+})();
