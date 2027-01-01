@@ -118,3 +118,25 @@ watchPublicSiteConfig(config => {
   strip.innerHTML = '<div>' + words.repeat(4) + '</div>';
   hero.after(strip);
 })();
+
+// Keep toggle alive: login rebuilds header-actions and wipes it.
+(function keepToggle() {
+  const ensure = () => {
+    if (document.querySelector('.theme-toggle')) return;
+    const root = document.documentElement;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'theme-toggle';
+    const sync = () => { btn.textContent = root.dataset.mode === 'dark' ? '☀ Light' : '🌙 Dark'; };
+    sync();
+    btn.addEventListener('click', () => {
+      root.dataset.mode = root.dataset.mode === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('ghuman-mode', root.dataset.mode);
+      sync();
+    });
+    const host = document.querySelector('.header-actions') || document.querySelector('header') || document.body;
+    host.appendChild(btn);
+  };
+  ensure();
+  new MutationObserver(ensure).observe(document.body, { childList: true, subtree: true });
+})();
