@@ -316,3 +316,29 @@ body{background:var(--cream)}
   .booking-filter{flex:0 0 auto}
 }
 @media(max-width:380px){.stats-grid{grid-template-columns:1fr}}
+
+/* --- Page 1 routine fix: PROFILE contrast (white text on white cards) --- */
+.stat-card,.wallet-card,.booking-item,.empty-bookings,.booking-no-results{
+  background:#fff;color:#171a16}
+.stat-card .stat-number,.wallet-amount,.booking-name{color:#171a16}
+.stat-label,.stat-caption,.booking-meta,.booking-location{color:#5f665c}
+.wallet-card{background:linear-gradient(135deg,var(--signal),var(--signal2));color:#fff}
+.wallet-card .wallet-amount,.wallet-card .stat-label,.wallet-card p{color:#fff}
+.dashboard-header{background:#fff;color:#171a16;border-bottom:3px solid var(--signal)}
+.dashboard-header .brand,.dashboard-nav a,.account-menu,.profile-button{color:#171a16}
+.dashboard-nav a.is-current{color:var(--signal)}
+.theme-toggle{color:#171a16;border-color:#d8d2c4;background:#fff}
+:root[data-mode="dark"] .dashboard-header{background:#0a0a0a;color:#fff6e9}
+:root[data-mode="dark"] .dashboard-header .brand,
+:root[data-mode="dark"] .dashboard-nav a,
+:root[data-mode="dark"] .account-menu,
+:root[data-mode="dark"] .profile-button{color:#fff6e9}
+:root[data-mode="dark"] .theme-toggle{color:#fff6e9;background:#171a16;border-color:#3a3f38}
+:root[data-mode="dark"] .stat-card,:root[data-mode="dark"] .booking-item,
+:root[data-mode="dark"] .empty-bookings,:root[data-mode="dark"] .booking-no-results{
+  background:#171a16;color:#fff6e9}
+:root[data-mode="dark"] .stat-card .stat-number,
+:root[data-mode="dark"] .booking-name{color:#fff6e9}
+:root[data-mode="dark"] .stat-label,:root[data-mode="dark"] .stat-caption,
+:root[data-mode="dark"] .booking-meta,:root[data-mode="dark"] .booking-location{color:#b9beb2}
+.empty-bookings h3,.empty-bookings p{color:inherit}
