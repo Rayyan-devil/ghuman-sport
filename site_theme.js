@@ -73,7 +73,7 @@ watchPublicSiteConfig(config => {
   const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
   root.dataset.mode = saved || (prefersDark ? "dark" : "light");
 
-  const actions = document.querySelector(".header-actions") || document.querySelector("header") || document.querySelector(".auth-panel");
+  const actions = document.querySelector(".header-actions") || document.querySelector("header") || document.body;
   if (actions && !document.querySelector(".theme-toggle")) {
     const btn = document.createElement("button");
     btn.type = "button";
