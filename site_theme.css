@@ -342,3 +342,37 @@ body{background:var(--cream)}
 :root[data-mode="dark"] .stat-label,:root[data-mode="dark"] .stat-caption,
 :root[data-mode="dark"] .booking-meta,:root[data-mode="dark"] .booking-location{color:#b9beb2}
 .empty-bookings h3,.empty-bookings p{color:inherit}
+
+/* --- Routine page-by-page contrast fixes from live check --- */
+/* Page: HOME */
+.hero-copy,.court-address,.court-bottom p span,.site-footer p,.site-footer>span,
+.step-number,.section-copy,.results-message{color:#8a7f6d}
+.hero .hero-copy{color:#e8dcc8}
+.book-button:disabled{background:#8a7f6d;color:#fff;opacity:1}
+.search-section .field-label{color:#fff;font-size:10px}
+.marquee-strip{transform:none}
+.favorite-button{color:#171a16}
+.text-link{color:#171a16}
+:root[data-mode="dark"] .text-link,:root[data-mode="dark"] .section-copy,
+:root[data-mode="dark"] .results-message,:root[data-mode="dark"] .court-address{color:#c9c2b2}
+:root[data-mode="dark"] .button-dark{background:var(--signal);color:#fff}
+:root[data-mode="dark"] .search-submit{background:#0a0a0a;color:#fff6e9}
+.filter-chip{color:#4c463c}
+/* Page: PROFILE/DASHBOARD */
+.dashboard-header{background:#0a0a0a;color:#fff6e9}
+.dashboard-header .brand,.dashboard-nav a,.account-menu,.profile-button{color:#fff6e9}
+.stat-decoration{opacity:.25;pointer-events:none}
+:root[data-mode="dark"] .empty-bookings{background:#171a16;color:#fff6e9}
+/* Page: SIGN IN / SIGN UP */
+.auth-brand{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.auth-form-wrap input::placeholder{color:#7d7668}
+.back-link,.auth-switch{color:#5f665c}
+:root[data-mode="dark"] .back-link,:root[data-mode="dark"] .auth-switch{color:#c9c2b2}
+:root[data-mode="dark"] .auth-form-wrap input{border-color:#4a5048}
+/* Page: BOOK NOW */
+.availability-status{color:#2e7d32;font-weight:700}
+:root[data-mode="dark"] .availability-status{color:#8fe388}
+.booking-review-card label,.booking-summary p,.booking-summary span{color:#5f665c}
+:root[data-mode="dark"] .booking-review-card label,
+:root[data-mode="dark"] .booking-summary p,
+:root[data-mode="dark"] .booking-summary span{color:#c9c2b2}
