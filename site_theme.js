@@ -65,3 +65,45 @@ watchPublicSiteConfig(config => {
 }, error => {
   console.error("The public website catalog could not be loaded:", error);
 });
+
+// --- Advanced theme extras: dark mode toggle + scroll reveal ---
+(function initThemeExtras() {
+  const root = document.documentElement;
+  const saved = localStorage.getItem("ghuman-mode");
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.mode = saved || (prefersDark ? "dark" : "light");
+
+  const actions = document.querySelector(".header-actions") || document.querySelector("header");
+  if (actions && !document.querySelector(".theme-toggle")) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "theme-toggle";
+    const sync = () => { btn.textContent = root.dataset.mode === "dark" ? "☀ Light" : "🌙 Dark"; };
+    sync();
+    btn.addEventListener("click", () => {
+      root.dataset.mode = root.dataset.mode === "dark" ? "light" : "dark";
+      localStorage.setItem("ghuman-mode", root.dataset.mode);
+      sync();
+    });
+    actions.appendChild(btn);
+  }
+
+  const targets = document.querySelectorAll(
+    ".court-card, .step, .section-heading, .how-intro, .hero-content"
+  );
+  targets.forEach(el => el.classList.add("reveal"));
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  targets.forEach(el => io.observe(el));
+
+  // Court cards load from the server later; reveal those too.
+  const grid = document.getElementById("court-grid");
+  if (grid) {
+    new MutationObserver(() => {
+      grid.querySelectorAll(".court-card:not(.reveal)").forEach(el => {
+        el.classList.add("reveal"); io.observe(el);
+      });
+    }).observe(grid, { childList: true });
+  }
+})();
