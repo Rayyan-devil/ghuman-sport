@@ -155,3 +155,52 @@ img, video, canvas, svg { max-width: 100%; }
   .steps { grid-template-columns: 1fr; }
   .hero h1 { font-size: clamp(44px, 13.5vw, 60px); }
 }
+
+/* --- All pages: theme + small errors fix (home, city, book, my bookings,
+       sign in, sign up, admin) --- */
+main, section, .admin-main, .auth-layout, .booking-section { max-width: 100vw; }
+table { display: block; max-width: 100%; overflow-x: auto; }
+.booking-item, .booking-request-card, .booking-review-card, .booking-summary,
+.access-card, .editor-section, .city-card, .slot-card {
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease);
+}
+.booking-item:hover, .booking-request-card:hover, .city-card:hover {
+  transform: translateY(-3px); box-shadow: var(--shadow-lg);
+}
+.booking-filters, .booking-request-actions, .admin-header nav, .account-menu {
+  flex-wrap: wrap;
+}
+.booking-name, .booking-meta, .booking-location, .booking-request-uid {
+  overflow-wrap: anywhere;
+}
+.auth-form-wrap input, .booking-review-card input, .booking-review-card select {
+  border-radius: 12px;
+}
+button { cursor: pointer; }
+button:disabled { opacity: .55; cursor: not-allowed; transform: none !important; }
+:root[data-mode="dark"] .booking-item, :root[data-mode="dark"] .booking-request-card,
+:root[data-mode="dark"] .booking-review-card, :root[data-mode="dark"] .booking-summary,
+:root[data-mode="dark"] .access-card, :root[data-mode="dark"] .editor-section,
+:root[data-mode="dark"] .city-card, :root[data-mode="dark"] .slot-card,
+:root[data-mode="dark"] .auth-panel {
+  background: #171a16; color: var(--ink); border-color: var(--line);
+}
+:root[data-mode="dark"] .admin-header { background: #0d0f0c; border-color: var(--line); }
+@media (max-width: 720px) {
+  .auth-layout { grid-template-columns: 1fr; }
+  .auth-visual { min-height: 240px; padding: 84px 7% 36px; }
+  .auth-visual h1 { font-size: clamp(42px, 12vw, 60px); }
+  .auth-panel { padding: 40px 7% 56px; }
+  .admin-main { width: 92%; }
+  .admin-header { padding: 12px 4%; flex-wrap: wrap; gap: 10px; height: auto; }
+  .booking-section { padding: 36px 5% 44px; }
+  .booking-item { flex-wrap: wrap; gap: 10px; }
+  .booking-summary { position: static; }
+  .availability-fields { grid-template-columns: 1fr 1fr; }
+  .booking-request-actions button { flex: 1; }
+}
+@media (max-width: 430px) {
+  .availability-fields { grid-template-columns: 1fr; }
+  .booking-date { width: 46px; }
+}
