@@ -283,3 +283,36 @@ body{background:var(--cream)}
   .search-bar{grid-template-columns:1fr}
   .field-icon{display:none}
 }
+
+/* --- Profile / dashboard page: best-of polish, no clipped pieces --- */
+.dashboard-header{background:var(--coal);color:var(--cream);border-bottom:3px solid var(--signal)}
+.dashboard-nav a{text-transform:uppercase;font-weight:700;letter-spacing:.5px}
+.dashboard-nav a.is-current{color:var(--signal)}
+.profile-avatar{background:linear-gradient(135deg,var(--signal),var(--signal2));color:#fff;
+  border:3px solid var(--cream);box-shadow:0 10px 26px rgba(255,90,31,.4)}
+.welcome-row{flex-wrap:wrap;gap:16px}
+.welcome-copy{min-width:0;overflow-wrap:anywhere}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.stat-card,.wallet-card{border:2px solid var(--coal);border-radius:6px;box-shadow:6px 6px 0 var(--coal);
+  transition:.3s var(--ease);overflow:hidden}
+.stat-card:hover,.wallet-card:hover{transform:translate(-3px,-5px);box-shadow:10px 10px 0 var(--signal)}
+.stat-number{font-variant-numeric:tabular-nums}
+.wallet-card{background:linear-gradient(135deg,var(--signal),var(--signal2));color:#fff}
+.wallet-amount{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.booking-status{text-transform:uppercase;letter-spacing:.6px;font-weight:700;border-radius:3px}
+.booking-filter{border-radius:4px;text-transform:uppercase;font-weight:700;transform:skewX(-6deg)}
+.booking-filter:hover,.booking-filter.is-active{background:var(--coal);color:var(--cream);border-color:var(--coal)}
+.empty-bookings{text-align:center;padding:44px 20px;border:2px dashed var(--signal);border-radius:8px}
+.logout-button{border-radius:4px;text-transform:uppercase;font-weight:700}
+:root[data-mode="dark"] .stat-card{background:#141210;border-color:var(--cream);box-shadow:6px 6px 0 rgba(255,246,233,.8)}
+@media(max-width:720px){
+  .dashboard-header{flex-wrap:wrap;gap:10px;padding:12px 4%;height:auto}
+  .dashboard-nav{flex-wrap:wrap;gap:12px}
+  .account-menu{flex-wrap:wrap;gap:10px}
+  .account-menu>*{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .booking-item{padding:14px}
+  .booking-filters{overflow-x:auto;flex-wrap:nowrap;padding-bottom:6px;scrollbar-width:none}
+  .booking-filter{flex:0 0 auto}
+}
+@media(max-width:380px){.stats-grid{grid-template-columns:1fr}}
