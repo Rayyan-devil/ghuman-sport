@@ -272,6 +272,7 @@ watchPublicSiteConfig(config => {
 // Premium footer on every page (replaces plain footer if present).
 (function premiumFooter() {
   if (document.querySelector('.premium-footer')) return;
+  if (/signin|signup/.test(location.pathname)) return;
   const old = document.querySelector('.site-footer, .dashboard-footer, footer');
   const footer = document.createElement('footer');
   footer.className = 'premium-footer';
