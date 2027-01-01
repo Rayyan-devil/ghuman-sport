@@ -527,3 +527,7 @@ body>.theme-toggle{position:fixed;top:18px;right:5%;z-index:60}
   .drawer-backdrop{visibility:hidden}
   body.drawer-open .drawer-backdrop{visibility:visible}
 }
+body.drawer-open{overflow:hidden}
+.drawer{transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
+body.drawer-open .drawer{transition:transform .35s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.drawer-close{width:44px;height:44px}
